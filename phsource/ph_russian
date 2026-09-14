@@ -189,6 +189,7 @@ endphoneme
 
 
 phoneme I^ // "silent i", palatilizes the preceding consonant
+  ipa ɪ // Do not leak the mnemonic variant marker ^ into IPA.
   vwl starttype #i endtype #i
   unstressed nsy
   length 70

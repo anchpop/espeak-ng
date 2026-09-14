@@ -61,3 +61,10 @@ phoneme oU
   FMT(vdiph/ou_2)
 endphoneme
 
+
+// The Persian dictionary uses q1 for ق. Without a definition it is parsed
+// as q plus the unrelated base-table phone 1, leaking a digit into IPA.
+phoneme q1
+  import_phoneme base1/q
+  ipa q
+endphoneme
