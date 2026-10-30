@@ -301,6 +301,7 @@ static void SetPlist2(PHONEME_LIST2 *p, unsigned char phcode)
 	p->tone_ph = 0;
 	p->synthflags = embedded_flag;
 	p->sourceix = 0;
+	p->source_start = p->source_end = 0;
 	embedded_flag = 0;
 }
 
@@ -562,6 +563,13 @@ static int TranslateWord2(Translator *tr, char *word, WORD_TAB *wtab, int wtab_r
 			pre_pause = 1;
 	}
 
+	// Dictionary phrases consume subsequent WORD_TAB entries as one pronunciation.
+	int source_end = wtab->source_end;
+	for (int consumed = 1; consumed <= dictionary_skipwords && consumed < wtab_remaining; consumed++) {
+		if (wtab[consumed].source_end > source_end)
+			source_end = wtab[consumed].source_end;
+	}
+
 	stress = 0;
 	next_stress = 1;
 	srcix = 0;
@@ -649,6 +657,8 @@ static int TranslateWord2(Translator *tr, char *word, WORD_TAB *wtab, int wtab_r
 			ph_list2[n_ph_list2].phcode = ph_code;
 			ph_list2[n_ph_list2].stresslevel = 0;
 			ph_list2[n_ph_list2].sourceix = 0;
+			ph_list2[n_ph_list2].source_start = wtab->source_start;
+			ph_list2[n_ph_list2].source_end = source_end;
 			ph_list2[n_ph_list2].synthflags = 0;
 			ph_list2[n_ph_list2++].tone_ph = *p;
 			SelectPhonemeTable(*p);
@@ -687,6 +697,8 @@ static int TranslateWord2(Translator *tr, char *word, WORD_TAB *wtab, int wtab_r
 			ph_list2[n_ph_list2].synthflags = embedded_flag | found_dict_flag;
 			embedded_flag = 0;
 			ph_list2[n_ph_list2].sourceix = srcix;
+			ph_list2[n_ph_list2].source_start = wtab->source_start;
+			ph_list2[n_ph_list2].source_end = source_end;
 			srcix = 0;
 
 			if (ph->type == phVOWEL) {
@@ -1610,8 +1622,18 @@ void TranslateClauseWithTerminator(Translator *tr, int *tone_out, char **voice_c
 				space_inserted = false;
 			}
 		} else {
-			if ((ix < (N_TR_SOURCE - 4)))
+			if ((ix < (N_TR_SOURCE - 4))) {
+				// Attribute each emitted source character before transformations of
+				// sbuf change its byte offsets. Apostrophes may have no charix entry;
+				// the neighboring letters still delimit their containing word.
+				int original = charix[source_index];
+				if (original > 0) {
+					if (!words[word_count].source_start)
+						words[word_count].source_start = original;
+					words[word_count].source_end = original + 1;
+				}
 				ix += utf8_out(c, &sbuf[ix]);
+			}
 		}
 		if (pre_pause_add > pre_pause)
 			pre_pause = pre_pause_add;
@@ -1846,6 +1868,7 @@ static int CalcWordLength(int source_index, int charix_top, short int *charix, W
 
 	for (j = source_index; j < charix_top && charix[j] <= 0; j++); // skip blanks
 	words[word_count].sourceix = charix[j];
+	words[word_count].source_start = words[word_count].source_end = 0;
 	k = 0;
 	while (charix[j] != 0) {
 		// count the number of characters (excluding multibyte continuation bytes)

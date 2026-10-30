@@ -559,6 +559,13 @@ char *WritePhMnemonicWithStress(char *phon_out, PHONEME_TAB *ph, PHONEME_LIST *p
 
 const char *GetTranslatedPhonemeString(int phoneme_mode)
 {
+	return GetTranslatedPhonemeStringWithSource(phoneme_mode, NULL);
+}
+
+// Metadata comes from the same word starts that emit spaces below, never
+// from a separately counted word list. Rendering without a sink is unchanged.
+const char *GetTranslatedPhonemeStringWithSource(int phoneme_mode, void (*word_source_sink)(int, int, int))
+{
 	/* Called after a clause has been translated into phonemes, in order
 	   to display the clause in phoneme mnemonic form.
 
@@ -572,6 +579,8 @@ const char *GetTranslatedPhonemeString(int phoneme_mode)
 	int ix;
 	unsigned int len;
 	int phon_out_ix = 0;
+	int source_offset = 0, source_start = 0, source_end = 0;
+	int source_known = 1;
 	int stress;
 	int c;
 	char *p;
@@ -610,8 +619,28 @@ const char *GetTranslatedPhonemeString(int phoneme_mode)
 		plist = &phoneme_list[ix];
 
 		WritePhMnemonic(phon_buf2, plist->ph, plist, use_ipa, &flags);
-		if (plist->newword & PHLIST_START_OF_WORD && !(plist->newword & (PHLIST_START_OF_SENTENCE | PHLIST_START_OF_CLAUSE)))
+		int word_start = plist->newword & PHLIST_START_OF_WORD && !(plist->newword & (PHLIST_START_OF_SENTENCE | PHLIST_START_OF_CLAUSE));
+		if (word_start)
 			*buf++ = ' ';
+		if (word_source_sink) {
+			if (word_start) {
+				word_source_sink(source_offset, source_start + clause_start_char - 1,
+				                 source_known ? source_end - source_start : 0);
+				source_offset = phon_out_ix + 1;
+				source_start = source_end = 0;
+				source_known = 1;
+			}
+			if (phon_buf2[0] && plist->type != phPAUSE && plist->ph->code != phonSWITCH) {
+				if (plist->source_start <= 0 || plist->source_end <= plist->source_start)
+					source_known = 0;
+				else {
+					if (!source_start || plist->source_start < source_start)
+						source_start = plist->source_start;
+					if (plist->source_end > source_end)
+						source_end = plist->source_end;
+				}
+			}
+		}
 
 		if ((!plist->newword) || (separate_phonemes == ' ')) {
 			if ((separate_phonemes != 0) && (ix > 1)) {
@@ -682,6 +711,9 @@ const char *GetTranslatedPhonemeString(int phoneme_mode)
 	if (!phon_out_buf)
 		return "";
 
+	if (word_source_sink)
+		word_source_sink(source_offset, source_start + clause_start_char - 1,
+		                 source_known ? source_end - source_start : 0);
 	phon_out_buf[phon_out_ix] = 0;
 
 	return phon_out_buf;
