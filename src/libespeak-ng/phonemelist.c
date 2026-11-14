@@ -145,6 +145,8 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 	int end_sourceix;
 	int insert_source_start = 0;
 	int insert_source_end = 0;
+	int insert_letters_start = 0;
+	int insert_letters_end = 0;
 	int alternative;
 	int delete_count;
 	int word_start;
@@ -307,6 +309,8 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 			memset(&plist3[0], 0, sizeof(*plist3));
 			plist3->source_start = insert_source_start;
 			plist3->source_end = insert_source_end;
+			plist3->letters_start = insert_letters_start;
+			plist3->letters_end = insert_letters_end;
 			plist3->phcode = insert_ph;
 			ph = phoneme_tab[insert_ph];
 			plist3->ph = ph;
@@ -404,6 +408,8 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 
 		insert_source_start = plist3->source_start;
 		insert_source_end = plist3->source_end;
+		insert_letters_start = plist3->letters_start;
+		insert_letters_end = plist3->letters_end;
 		if ((plist3+1)->synthflags & SFLAG_LENGTHEN) {
 			static const char types_double[] = { phFRICATIVE, phVFRICATIVE, phNASAL, phLIQUID, 0 };
 			if ((j > 0) && (strchr(types_double, next->type))) {
@@ -412,6 +418,8 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 				insert_ph = next->code;
 				insert_source_start = plist3[1].source_start;
 				insert_source_end = plist3[1].source_end;
+				insert_letters_start = plist3[1].letters_start;
+				insert_letters_end = plist3[1].letters_end;
 				(plist3+1)->synthflags ^= SFLAG_LENGTHEN;
 			}
 		}
@@ -478,6 +486,8 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 			phlist[ix].sourceix = 0;
 			phlist[ix].source_start = plist3->source_start;
 			phlist[ix].source_end = plist3->source_end;
+			phlist[ix].letters_start = plist3->letters_start;
+			phlist[ix].letters_end = plist3->letters_end;
 			phlist[ix].phcode = ph->code;
 
 			if (plist3->sourceix != 0) {
@@ -599,6 +609,11 @@ static void SetRegressiveVoicing(int regression, PHONEME_LIST2 *plist2, PHONEME_
 						voicing = 0;
 				} else
 					voicing = 0;
+				// A consonant before a pause is word-final too. Without this, the
+				// short pause before a $brk word (German "als", "bei") undid the
+				// devoicing its word start had set: "gesagt als" as [ɡəzaːɡt].
+				if ((type == phPAUSE) && (regression & 0x100))
+					voicing = 1;
 			}
 			if (stop_propagation) {
 				voicing = 0;

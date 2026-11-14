@@ -141,6 +141,10 @@ _,      zVpit'aja
 же    Z'E           $atstart
 бы    $u  // would
 бы       $atend
+// written in capitals, still words rather than abbreviations to spell
+нет     n;'et        $allcaps
+да      d'A          $allcaps
+ок      Vk;'ej
 
 // prepositions (предлоги)
 в       v  $u         // to,in,at 
@@ -299,20 +303,20 @@ _,      zVpit'aja
 // Cyrillic letter names (названия кириллических букв)
 а       a  $atend
 _б      bE
-б       bE  $atend
+б       bE  $capital  // lowercase б and ж are the particles бы and же
 _в      vE
-в       vE  $atend
+в       vE  $atend $capital
 г       gE
 д       dE
 е       je
 ё       j8
 _ж      ZE
-ж       ZE  $atend
+ж       ZE  $capital
 з       zE
 и       i  $atend
 й       ,i'kR'AtkOjI
 _к       kA
-к       kA  $atend
+к       kA  $atend $capital
 л       El;
 ?3 л       El^
 м       Em
@@ -322,7 +326,7 @@ _к       kA
 п       pE
 р       Er
 _с      Es
-с       Es  $atend
+с       Es  $atend $capital
 т       tE
 у       u  $atend
 ф       Ef
@@ -408,58 +412,58 @@ _с      Es
 высокопрофессионально       vysV#kV#p@-rV#f;is;s;iV#n'AlnV#
 
 // phrases (фразы)
-           (в виду)               vv;id'u
+           (в виду)               v||+v;id'u
          (в глаза)                v||glaz'A
                (в города)               v||gV#rV#d'A
       (в кому)            f||k'omu
           (во время оно)               vV#||v@-r;'em;V||'onV#
-                     (вряд ли)              v@-r;'Atl;I
-?3         (вряд ли)              v@-r;'Atl^I
-           (всё-таки)               fs;'8tVk;I
-      (где-то)               gd;'etV
-           (зачем-то)        zatS;'emtV
+                     (вряд ли)              v@-r;'At||+l;I
+?3         (вряд ли)              v@-r;'At||+l^I
+           (всё-таки)               fs;'8||+tVk;I
+      (где-то)               gd;'e||+tV
+           (зачем-то)        zatS;'em||+tV
           (из буфера)               iz||b'uf;ira#
          (из города)         iz||g'orVda#
-         (как-то)               k'AktV
-               (какая-то)                kak'AjatV
-               (какие-то)           kak;'ijitV#
-            (какое-то)         kak'ojitV
-               (какой-то)            kak'ojtV
-          (когда-то)          kV#gd'AtV
-               (кого-то)              kV#v'otV
-            (кому-то)            kV#m'utV
+         (как-то)               k'Ak||+tV
+               (какая-то)                kak'Aja||+tV
+               (какие-то)           kak;'iji||+tV#
+            (какое-то)         kak'oji||+tV
+               (какой-то)            kak'oj||+tV
+          (когда-то)          kV#gd'A||+tV
+               (кого-то)              kV#v'o||+tV
+            (кому-то)            kV#m'u||+tV
         (косая черта)        kV#s'Aja||tS;irt'A
-                          (кто-то)               kt'otV
+                          (кто-то)               kt'o||+tV
              (мои глаза)               mV#'I||glaz'A
              (на свои места)             n@||svV#'I||m;ist'A
-          (наконец-то)             nVkV#n;'etstV
-?3          (наконец-то)             nVkV#n'etstV#
+          (наконец-то)             nVkV#n;'ets||+tV
+?3          (наконец-то)             nVkV#n'ets||+tV#
          (на поводу)            n@||pV#vV#d'u
-          (не были)              n;'ebyl;I
-?3          (не были)              n'ebyl^I
-        (не было)               n;'ebylV
-?3        (не было)               n'ebylV
-             (не за что)               n;'ezV#StV#
-?3             (не за что)               n'ezV#StV#
-           (не с чем)              n;'estS;im
-?3           (не с чем)              n'estS;im
-(ни был)               n;'Ibyl
-?3                (ни был)               n'Ibyl
-             (ни было)               n;'IbylV#
-?3             (ни было)               n'IbylV#
+          (не были)              n;'e||+byl;I
+?3          (не были)              n'e||+byl^I
+        (не было)               n;'e||+bylV
+?3        (не было)               n'e||+bylV
+             (не за что)               n;'e||+zV#||+StV#
+?3             (не за что)               n'e||+zV#||+StV#
+           (не с чем)              n;'e||+s||+tS;im
+?3           (не с чем)              n'e||+s||+tS;im
+(ни был)               n;'I||+byl
+?3                (ни был)               n'I||+byl
+             (ни было)               n;'I||+bylV#
+?3             (ни было)               n'I||+bylV#
              (одной стороны)               V#dn'oj||stV#rV#n'y
            (от числа)          V#t||tS;isl'A
-             (по поводу)           pV#p'ovV#du
-                          (почему-то)          pVtS;im'utV
+             (по поводу)           pV#||+p'ovV#du
+                          (почему-то)          pVtS;im'u||+tV
           (с высоты)              s||vysV#t'y
-          (чего-то)               tS;iv'otV
-           (чем-то)           tS;'emtV
-           (чему-то)         tS;im'utV
-                (что б)            St'op
-             (что ли)               St'ol;i
-?3           (что ли)               St'ol^i
-             (что ж)             St'oS
-             (что же)               St'oZy
+          (чего-то)               tS;iv'o||+tV
+           (чем-то)           tS;'em||+tV
+           (чему-то)         tS;im'u||+tV
+                (что б)            St'o||+p
+             (что ли)               St'o||+l;i
+?3           (что ли)               St'o||+l^i
+             (что ж)             St'o||+S
+             (что же)               St'o||+Zy
         (у жены)       u||Zyn'y
         (от жены)       V#d||Zyn'y
         (из жены)       IZ||Zyn'y
@@ -570,14 +574,14 @@ _с      Es
        (лужах воды)     l'uZVx||vV#d'y
       (емкость воды)       j'emkVst;||vV#d'y
        (емкости воды)      j'emkVs;t;I||vV#d'y
-      (емкостью воды)       j'emkVst;jju||vV#d'y
+      (емкостью воды)       j'emkVst;ju||vV#d'y
        (емкостей воды)      j'emkVs;t;ij||vV#d'y
       (емкостям воды)      j'emkVs;t;Vm||vV#d'y
        (емкостями воды)      j'emkVs;t;Vm;I||vV#d'y
       (емкостях воды)      j'emkVs;t;Vx||vV#d'y
       (ёмкость воды)     j'8mkVst;||vV#d'y
       (ёмкости воды)      j'8mkVs;t;I||vV#d'y
-      (ёмкостью воды)      j'8mkVst;jju||vV#d'y
+      (ёмкостью воды)      j'8mkVst;ju||vV#d'y
        (ёмкостей воды)      j'8mkVs;t;ij||vV#d'y
        (ёмкостям воды)      j'8mkVs;t;Vm||vV#d'y
       (ёмкостями воды)      j'8mkVs;t;Vm;I||vV#d'y
@@ -624,7 +628,7 @@ _с      Es
        (цистернами воды)     tsys;t;'ernVm;I||vV#d'y
        (цистернах воды)     tsys;t;'ernVx||vV#d'y
        (другой стороны)       d@-rug'oj||stVrV#n'y
-       (третьей стороны)      t@-r;'et;jjij||stVrV#n'y
+       (третьей стороны)      t@-r;'et;jij||stVrV#n'y
        (обе стороны)      'ob;i||stVrV#n'y
        (две стороны)      dv;'e||stVrV#n'y
        (три стороны)     t@-r;'I||stVrV#n'y
@@ -692,12 +696,12 @@ _с      Es
       (в лесу)     v||l;is'u
       (в порту)     f||pV#rt'u
       (выпить воды)    v'yp;it;||vV#d'y
-      (выпью воды)     v'ypjju||vV#d'y
-      (выпьешь воды)    v'ypjjiS||vV#d'y
-     (выпьет воды)     v'ypjjit||vV#d'y
-      (выпьем воды)     v'ypjjim||vV#d'y
-      (выпьете воды)    v'ypjjit;i||vV#d'y
-      (выпьют воды)    v'ypjjut||vV#d'y
+      (выпью воды)     v'ypju||vV#d'y
+      (выпьешь воды)    v'ypjiS||vV#d'y
+     (выпьет воды)     v'ypjit||vV#d'y
+      (выпьем воды)     v'ypjim||vV#d'y
+      (выпьете воды)    v'ypjit;i||vV#d'y
+      (выпьют воды)    v'ypjut||vV#d'y
       (выпей воды)    v'yp;ij||vV#d'y
       (выпейте воды)     v'yp;ijt;i||vV#d'y
       (выпил воды)    v'yp;il||vV#d'y
@@ -708,7 +712,7 @@ _с      Es
      (солёной воды)    sV#l;'8nVj||vV#d'y
      (пресной воды)    p@-r;'esnV#j||vV#d'y
      (сладкой воды)    sl'AtkV#j||vV#d'y
-     (горькой воды)    g'oRI^kV#j||vV#d'y
+     (горькой воды)    g'or;kV#j||vV#d'y
       (холодной воды)    xV#l'odnV#j||vV#d'y
      (горячей воды)    gV#r;'AtS;ij||vV#d'y
      (платной воды)    pl'AtnV#j||vV#d'y
@@ -734,19 +738,19 @@ _с      Es
       (качествах воды)    k'AtS;istvVx||vV#d'y
      (жесткость воды)    Z'EskV#st;||vV#d'y
       (жесткости воды)    Z'EskV#s;t;I||vV#d'y
-     (жесткостью воды)    Z'EskV#st;jju||vV#d'y
+     (жесткостью воды)    Z'EskV#st;ju||vV#d'y
      (жёсткость воды)    Z'oskV#st;||vV#d'y
       (жёсткости воды)    Z'oskV#s;t;I||vV#d'y
-      (жёсткостью воды)    Z'oskV#st;jju||vV#d'y
+      (жёсткостью воды)    Z'oskV#st;ju||vV#d'y
       (мягкость воды)    m;'AxkV#st;||vV#d'y
      (мягкости воды)    m;'AxkV#s;t;I||vV#d'y
-      (мягкостью воды)    m;'AxkV#st;jju||vV#d'y
+      (мягкостью воды)    m;'AxkV#st;ju||vV#d'y
       (безопасность воды)     b;izV#p'AsnV#st;||vV#d'y
       (безопасности воды)    b;izV#p'AsnV#s;t;I||vV#d'y
-      (безопасностью воды)     b;izV#p'AsnV#st;jju||vV#d'y
+      (безопасностью воды)     b;izV#p'AsnV#st;ju||vV#d'y
       (опасность воды)    V#p'AsnV#st;||vV#d'y
       (опасности воды)    V#p'AsnV#s;t;I||vV#d'y
-      (опасностью воды)    V#p'AsnV#st;jju||vV#d'y
+      (опасностью воды)    V#p'AsnV#st;ju||vV#d'y
       (дамы и господа)     d'Amy||I||gV#spV#d'a
       (ради господа)    @-r'Ad;I||g'ospV#da#
     (господа нашего)    g'ospV#da#||n'ASyvV#
@@ -773,7 +777,7 @@ _с      Es
      (те года)    t;'e||gV#d'a
      (эти года)    'Et;I||gV#d'a
       (минувшие года)    m;in'ufSyjI||gV#d'a
-      (питьевой воды)    p;it;jjiv'oj||vV#d'y
+      (питьевой воды)    p;it;jiv'oj||vV#d'y
      (четвертой стороны)     tS;itv;'ertV#j||stV#rV#n'y
      (четвёртой стороны)    tS;itv;'8rtV#j||stV#rV#n'y
      (второй стороны)    ftV#r'oj||stV#rV#n'y
@@ -960,7 +964,7 @@ _с      Es
     (четыре часа)    tS;it'yr;i||tS;is'a
     (в первом часу)    f||p;'ervV#m||tS;is'u
      (во втором часу)    v'o||ftV#r'om||tS;is'u
-     (в третьем часу)    f||t@-r;'et;jjim||tS;is'u
+     (в третьем часу)    f||t@-r;'et;jim||tS;is'u
     (в четвертом часу)    f||tS;itv;'ertV#m||tS;is'u
      (в четвёртом часу)    f||tS;itv;'8rtV#m||tS;is'u
     (в пятом часу)    f||p;'AtV#m||tS;is'u
@@ -1051,7 +1055,7 @@ _с      Es
       (серединою строки)     s;ir;id;'inV#ju||st@-rV#k;'I
       (первой строки)     p;'ervV#j||st@-rV#k;'I
       (второй строки)      ftV#r'oj||st@-rV#k;'I
-      (третьей строки)     t@-r;'et;jjij||st@-rV#k;'I
+      (третьей строки)     t@-r;'et;jij||st@-rV#k;'I
       (четвертой строки)     tS;itv;'ertV#j||st@-rV#k;'I
      (четвёртой строки)     tS;itv;'8rtV#j||st@-rV#k;'I
      (пятой строки)    p;'AtV#j||st@-rV#k;'I
@@ -1187,7 +1191,7 @@ _с      Es
      (настройкою голоса)     nast@-r'ojkV#ju||g'olV#sa#
      (громкость голоса)     g@-r'omkV#z;d;||g'olV#sa#
      (громкости голоса)    g@-r'omkV#s;t;I||g'olV#sa#
-     (громкостью голоса)     g@-r'omkV#st;jju||g'olV#sa#
+     (громкостью голоса)     g@-r'omkV#st;ju||g'olV#sa#
       (диапазон голоса)     d;iV#paz'on_||g'olV#sa#
      (диапазона голоса)     d;iV#paz'ona#||g'olV#sa#
      (диапазону голоса)     d;iV#paz'onu||g'olV#sa#
@@ -1235,7 +1239,7 @@ _с      Es
       (возле лица)     v'ozl;i||l;its'a
       (первого лица)     p;'ervV#vV#||l;its'a
       (второго лица)     ftV#r'ovV#||l;its'a
-      (третьего лица)     t@-r;'et;jjivV#||l;its'a
+      (третьего лица)     t@-r;'et;jivV#||l;its'a
      (моего лица)     mV#jiv'o||l;its'a
       (твоего лица)     tvV#jiv'o||l;its'a
       (вашего лица)     v'ASyvV#||l;its'a

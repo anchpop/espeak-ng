@@ -481,6 +481,11 @@ ok	ok'Ei $only
 olp	o||el:e||p'i
 omg	o||em:e||dZ'i
 prof	$hasdot $dot
+qua	kw'a	$allcaps	// words, not abbreviations to spell, when written in capitals
+usa	'uza	$allcaps
+MIT	$abbrev	// spelled even when they make up a whole clause
+TWA	$abbrev
+FAU	$abbrev
 rai	@-*'aj
 rna	$abbrev
 dell'rna	del:,ER*e||,En:e||'a
@@ -612,7 +617,7 @@ sopra	   $alt2
 sotto	$alt2
 tuttavia	tut:av'ia
 verso	$u+
-nient'altro	nj,Ent'a:lt@-*o
+nient'altro	nj,Ent||+'a:lt@-*o
 
 // prepositions
 
@@ -1041,7 +1046,7 @@ kalashnikov	$2
 kashmir	$1
 kebab	k,e_b'ab
 killer	$1
-l'editor	l'Edito@-* $only
+l'editor	l||+'Edito@-* $only
 lady	l'E:dI
 lager	l'age@-* $onlys
 laser	$1
@@ -1764,25 +1769,25 @@ vocaboli	$2
 voragini	$2
 vuot	vU'Ot
 
-com'è	kom'E
-com'era	kom'E:Ra
-com'erano	kom'E:Rano
-cos'hai	koz'a:i
-cos'è	koz'E
-cos'altro	koz'a:lt@-*o/
-dov'è	dov'E
-dov'erano	dov'ERano
-qual'è	kwal''E
-gl'irti	l^'i@-*ti
-tant'è	taNt'E
-l'ancora	l'ankoRa
-un'ancora	un'a:nkoRa
-quand'è	kwaNd'E
-senz'altro	sents'a:lt@-*o
-nessun'altra	nessun'alt@-*a
-ultim'ora	ultim'ORa
-trent'anni	t@-*ent'a:n:I
-vent'anni	vent'an:I
+com'è	kom||+'E
+com'era	kom||+'E:Ra
+com'erano	kom||+'E:Rano
+cos'hai	koz||+'a:i
+cos'è	koz||+'E
+cos'altro	koz||+'a:lt@-*o/
+dov'è	dov||+'E
+dov'erano	dov||+'ERano
+qual'è	kwal||+''E
+gl'irti	l^||+'i@-*ti
+tant'è	taNt||+'E
+l'ancora	l||+'ankoRa
+un'ancora	un||+'a:nkoRa
+quand'è	kwaNd||+'E
+senz'altro	sents||+'a:lt@-*o
+nessun'altra	nessun||+'alt@-*a
+ultim'ora	ultim||+'ORa
+trent'anni	t@-*ent||+'a:n:I
+vent'anni	vent||+'an:I
 
 (in balia)	in||bal'i:a
 (presidi sanitari)	p@-*ez'idi||sanit'aRI
@@ -1793,14 +1798,14 @@ vent'anni	vent'an:I
 (principi sociali)	p@-*intS'i:pI||sotS'alI
 (ciao ciao)	tS,a:o||tS'a:o
 (un turbine)	un||_t'u@-*bine
-(gli auguri)	l^iaw2g'u:RI
+(gli auguri)	l^i||+aw2g'u:RI
 (pro capite)	p@-*ok'a:pIte
 (droghe leggere)	d@-*'O:ge||ledZ:'ERe
 (tutto spiano)	t'ut:o||spj'ano
 (più ambita)	pj,u||amb'ita
 (più ambite)	pi,u||amb'ite
 (più ambiti)	pi,u||amb'iti
-(più ambito)	pi,uamb'ito
+(più ambito)	pi,u||+amb'ito
 
 //  countries, locations and languages
 
@@ -5040,7 +5045,7 @@ zuccherano	$1
 (non capitano)	n,on||_k'a:pitano
 (dai che)	d'ai||ke
 (a seguito)	a||s'e:guito
-(al seguito)	als'egwito
+(al seguito)	al||+s'egwito
 (di seguito)	di||s'e:gwito
 (seguita a)	s'e:gwita||a
 (seguiti a)	s'e:gwiti||a
@@ -5054,17 +5059,17 @@ zuccherano	$1
 (cosa desideri)	k'Oza||dez'i:deRI
 (cui desideri)	k'u:|I||dez'ide**I
 (invece desideri)	inv'etSe||dez'ide**I
-(la desideri)	ladez'i:deRi
-(le desideri)	l,Edez'i:deRi
-(lo desideri)	lodez'ideRi
+(la desideri)	la||+dez'i:deRi
+(le desideri)	l,E||+dez'i:deRi
+(lo desideri)	lo||+dez'ideRi
 (mi desideri)	mI||dez'i:deRI
 (desideri che)	dez'ideRi||k'e
 (quando desideri)	kwando||_|dez'i:deRi
 (quale desideri)	kw2ale||dez'i:deRi
 (quindi desideri)	kw,indi||_dez'i:deRi
-(tutto quanto)	t,ut:okw'anto
-ch'era	k'E*a
-ch'erano	k'E*ano
+(tutto quanto)	t,ut:o||+kw'anto
+ch'era	k||+'E*a
+ch'erano	k||+'E*ano
 
 // pronominal verbs
 

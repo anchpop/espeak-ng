@@ -56,6 +56,171 @@ static int TranslateLetter(Translator *tr, char *word, char *phonemes, int contr
 static int Unpronouncable(Translator *tr, char *word, int posn);
 static int Unpronouncable2(Translator *tr, char *word);
 
+WORD_SOURCE word_sources[N_WORD_SOURCES];
+int n_word_sources = 0;
+const char *word_sources_base = NULL;
+bool word_letters_moved = false;
+static int word_sources_length; // bytes of the current word
+// The current word's accent removals, in order: letters from offset `at`
+// (as the buffer then was) on were moved back `removed` bytes.
+#define N_COMPACTIONS 8
+static struct {
+	int at;
+	int removed;
+} compactions[N_COMPACTIONS];
+static int n_compactions;
+void (*rule_source_sink)(const char *buffer, const char *phonemes, const char *from, const char *to) = NULL;
+
+bool IsSourcePhoneme(unsigned char code)
+{
+	if ((code == 255) || (code >= n_phoneme_tab) || (phoneme_tab[code] == NULL))
+		return false;
+	switch (code)
+	{
+	case phonSWITCH:
+	case phonSYLLABIC:
+	case phonLENGTHEN:
+	case phonEND_WORD:
+	case phonX1:
+		return false;
+	}
+	return (phoneme_tab[code]->type != phSTRESS) && (phoneme_tab[code]->type != phPAUSE);
+}
+
+// Source phonemes in phonemes[0, end), or up to the terminator if end is NULL.
+static int CountSourcePhonemesTo(const char *phonemes, const char *end)
+{
+	int count = 0;
+	for (const unsigned char *p = (const unsigned char *)phonemes; *p != 0 && (end == NULL || p < (const unsigned char *)end); p++) {
+		if ((*p == phonSWITCH) && (p[1] != 0))
+			p++; // the phoneme table number
+		else
+			count += IsSourcePhoneme(*p);
+	}
+	return count;
+}
+
+int CountSourcePhonemes(const char *phonemes)
+{
+	return CountSourcePhonemesTo(phonemes, NULL);
+}
+
+// The letter groups the rules translated into the current word's stem
+// buffer (`phonemes` in TranslateWord3), as offsets from its word.
+static WORD_SOURCE stem_rules[N_WORD_SOURCES];
+static int n_stem_rules;
+static bool stem_rules_valid;
+static const char *stem_rules_buffer;
+static WORD_SOURCE stem_rules_before_suffix[N_WORD_SOURCES];
+
+static int SourceCount(const WORD_SOURCE *sources, int n)
+{
+	int count = 0;
+	for (int i = 0; i < n; i++)
+		count += sources[i].count;
+	return count;
+}
+
+void WordLettersCompacted(const char *at, int removed)
+{
+	if ((word_sources_base == NULL) || (at < word_sources_base) || (at > word_sources_base + word_sources_length))
+		return; // not the word being translated (a spelled letter's own buffer)
+	if (n_compactions < N_COMPACTIONS) {
+		compactions[n_compactions].at = at - word_sources_base;
+		compactions[n_compactions].removed = removed;
+	} else
+		word_letters_moved = true;
+	n_compactions++;
+}
+
+void WordLettersRestored(void)
+{
+	n_compactions = 0;
+}
+
+// The original offset in the word of what is now at `offset`. The word's
+// end, recorded before any removal, stays its end.
+static int OriginalOffset(int offset)
+{
+	for (int i = n_compactions - 1; i >= 0; i--) {
+		if (i < N_COMPACTIONS && offset >= compactions[i].at)
+			offset += compactions[i].removed;
+	}
+	return offset < word_sources_length ? offset : word_sources_length;
+}
+
+static void AddSource(WORD_SOURCE *sources, int *n, int count, const char *from, const char *to)
+{
+	if (count <= 0)
+		return;
+	if (*n >= N_WORD_SOURCES) {
+		*n = N_WORD_SOURCES + 1; // overflow: unknown
+		return;
+	}
+	sources[*n].count = count;
+	sources[*n].start = OriginalOffset(from - word_sources_base);
+	sources[*n].end = OriginalOffset(to - word_sources_base);
+	(*n)++;
+}
+
+static void RecordStemRule(const char *buffer, const char *phonemes, const char *from, const char *to)
+{
+	if (buffer != stem_rules_buffer)
+		return;
+	if (phonemes == NULL) {
+		// starting to append: what is already there must be accounted for
+		if (buffer[0] == 0) {
+			n_stem_rules = 0;
+			stem_rules_valid = true;
+		} else if (n_stem_rules > N_WORD_SOURCES || SourceCount(stem_rules, n_stem_rules) != CountSourcePhonemes(buffer))
+			stem_rules_valid = false;
+		return;
+	}
+	AddSource(stem_rules, &n_stem_rules, CountSourcePhonemes(phonemes), from, to);
+}
+
+// A dictionary word's pronunciation can mark where its elided parts begin
+// with ||+ ("com'è kom||+'E"): the k-th ||+ starts the letters after the
+// k-th apostrophe of the word's letters [from, to). Adds a source per part,
+// or returns false (adding nothing) if the counts do not match.
+static bool AddMarkedParts(WORD_SOURCE *sources, int *n, const char *phonemes, const char *from, const char *to)
+{
+	int breaks = 0, apostrophes = 0;
+	for (const char *q = phonemes; *q; q++)
+		breaks += (unsigned char)*q == phonSOURCE_BREAK;
+	for (const char *q = from; q < to; q++)
+		apostrophes += *q == '\'';
+	if ((breaks == 0) || (breaks != apostrophes))
+		return false;
+	const char *part = from;
+	const char *ph = phonemes;
+	for (int k = 0; k <= breaks; k++) {
+		const char *part_end = to;
+		const char *ph_end = NULL;
+		if (k < breaks) {
+			part_end = (const char *)memchr(part, '\'', to - part) + 1;
+			ph_end = strchr(ph, phonSOURCE_BREAK);
+		}
+		AddSource(sources, n, CountSourcePhonemesTo(ph, ph_end), part, part_end);
+		part = part_end;
+		if (ph_end)
+			ph = ph_end + 1;
+	}
+	return true;
+}
+
+// The first byte of the last `n` characters of the word that ends at `end`.
+static char *EndingStart(char *word, char *end, int n)
+{
+	while ((n > 0) && (end > word)) {
+		end--;
+		while ((end > word) && ((*end & 0xc0) == 0x80))
+			end--;
+		n--;
+	}
+	return end;
+}
+
 static bool LookupEmojiBaseSequence(Translator *tr, char **wordptr, unsigned int *flags, WORD_TAB *wtab, int wtab_remaining)
 {
 	// An emoji sequence carrying skin tone modifiers (U+1F3FB..U+1F3FF) or tag
@@ -213,6 +378,26 @@ int TranslateWord3(Translator *tr, char *word_start, WORD_TAB *wtab, int wtab_re
 	int loopcount;
 	int add_suffix_phonemes = 0;
 	WORD_TAB wtab_null[8];
+	// Letter sources of the word's parts, composed into word_sources at the end.
+	WORD_SOURCE unpron_sources[N_WORD_SOURCES];
+	WORD_SOURCE prefix_sources[N_WORD_SOURCES];
+	int n_unpron_sources = 0;
+	int n_prefix_sources = 0;
+	char *stem_from;         // the stem's first letter
+	char *pron_from;         // the first letter after any spelled-out letters
+	char *word_end;          // the space after the word
+	char *suffix_from = NULL; // the first letter of the suffixes
+	int stem_count = -1;     // source phonemes of the stem, once a suffix is appended to it
+	int suffix_count = 0;
+
+	n_word_sources = 0;
+	word_sources_base = word_start;
+	rule_source_sink = RecordStemRule;
+	stem_rules_buffer = phonemes;
+	n_stem_rules = 0;
+	stem_rules_valid = false;
+	word_letters_moved = false;
+	n_compactions = 0;
 
 	if (wtab == NULL) {
 		memset(wtab_null, 0, sizeof(wtab_null));
@@ -250,6 +435,9 @@ int TranslateWord3(Translator *tr, char *word_start, WORD_TAB *wtab, int wtab_re
 		word_length++;
 	}
 
+	word_end = wordx;
+	word_sources_length = word_end - word_start;
+	stem_from = pron_from = word1;
 	word_copy_length = wordx - word_start;
 	if (word_copy_length >= N_WORD_BYTES)
 		word_copy_length = N_WORD_BYTES-1;
@@ -407,7 +595,10 @@ int TranslateWord3(Translator *tr, char *word_start, WORD_TAB *wtab, int wtab_re
 			if (posn > 0)
 				non_initial = true;
 
+			int spelled = CountSourcePhonemes(unpron_phonemes);
+			char *letter = wordx;
 			wordx += TranslateLetter(tr, wordx, unpron_phonemes, non_initial, current_alphabet);
+			AddSource(unpron_sources, &n_unpron_sources, CountSourcePhonemes(unpron_phonemes) - spelled, letter, wordx);
 			posn++;
 			if (unpron_phonemes[0] == phonSWITCH) {
 				// change to another language in order to translate this word
@@ -421,6 +612,7 @@ int TranslateWord3(Translator *tr, char *word_start, WORD_TAB *wtab, int wtab_re
 			while (wordx[length] != ' ') length++;
 		}
 		SetSpellingStress(tr, unpron_phonemes, 0, posn);
+		stem_from = pron_from = wordx;
 
 		// anything left ?
 		if (*wordx != ' ') {
@@ -474,6 +666,7 @@ int TranslateWord3(Translator *tr, char *word_start, WORD_TAB *wtab, int wtab_re
 							// Keep the suffix, but don't use the prefix
 							end_type = end2;
 							strcpy(phonemes, phonemes2);
+							stem_rules_valid = false;
 							strcpy(end_phonemes, end_phonemes2);
 							if (option_phonemes & espeakPHONEMES_TRACE) {
 								DecodePhonemes(end_phonemes, end_phonemes2);
@@ -491,6 +684,7 @@ int TranslateWord3(Translator *tr, char *word_start, WORD_TAB *wtab, int wtab_re
 					tr->expect_verb = 1; // use the verb form of the word
 
 				wordx[-1] = c_temp;
+				char *prefix_from = wordx;
 
 				if ((prefix_type & SUFX_B) == 0) {
 					for (ix = (prefix_type & 0xf); ix > 0; ix--) { // num. of characters to remove
@@ -533,11 +727,15 @@ int TranslateWord3(Translator *tr, char *word_start, WORD_TAB *wtab, int wtab_re
 						prefix_phonemes[0] = 0;
 						SpeakIndividualLetters(tr, wordpf, prefix_phonemes, 1, current_alphabet, word_phonemes);
 					}
+					n_prefix_sources = N_WORD_SOURCES + 1; // not tracked
 				} else {
 					// this loop runs up to 50 times, so truncate rather than
 					// overflow prefix_phonemes
+					int before = CountSourcePhonemes(prefix_phonemes);
 					strncat(prefix_phonemes, end_phonemes, N_WORD_PHONEMES - strlen(prefix_phonemes) - 1);
+					AddSource(prefix_sources, &n_prefix_sources, CountSourcePhonemes(prefix_phonemes) - before, prefix_from, wordx);
 				}
+				stem_from = wordx;
 				end_phonemes[0] = 0;
 
 				end_type = 0;
@@ -562,8 +760,14 @@ int TranslateWord3(Translator *tr, char *word_start, WORD_TAB *wtab, int wtab_re
 			if ((end_type != 0) && !(end_type & SUFX_P)) {
 				end_type1 = end_type;
 				strcpy(phonemes2, phonemes);
+				// what the rules said for the letters before the suffix, which
+				// SUFX_Q below may take back
+				memcpy(stem_rules_before_suffix, stem_rules, sizeof(stem_rules));
+				int n_stem_rules_before_suffix = n_stem_rules;
+				bool stem_rules_valid_before_suffix = stem_rules_valid;
 
 				// The word has a standard ending, re-translate without this ending
+				suffix_from = EndingStart(wordx, wordx + strcspn(wordx, " "), end_type & 0x3f);
 				end_flags = RemoveEnding(tr, wordx, end_type, word_copy);
 				more_suffixes = true;
 
@@ -586,8 +790,11 @@ int TranslateWord3(Translator *tr, char *word_start, WORD_TAB *wtab, int wtab_re
 							dictionary_flags[0] = dictionary_flags2[0];
 							dictionary_flags[1] = dictionary_flags2[1];
 						}
-						if (found)
+						if (found) {
 							prefix_phonemes[0] = 0; // matched whole word, don't need prefix now
+							n_prefix_sources = 0;
+							stem_from = pron_from;
+						}
 
 						if ((found == false) && (dictionary_flags2[0] != 0))
 							prefix_flags = 1;
@@ -610,6 +817,9 @@ int TranslateWord3(Translator *tr, char *word_start, WORD_TAB *wtab, int wtab_re
 						if (end_type & SUFX_Q) {
 							// don't retranslate, use the original lookup result
 							strcpy(phonemes, phonemes2);
+							memcpy(stem_rules, stem_rules_before_suffix, sizeof(stem_rules));
+							n_stem_rules = n_stem_rules_before_suffix;
+							stem_rules_valid = stem_rules_valid_before_suffix;
 						} else {
 							if (end_flags & FLAG_SUFX)
 								wflags |= FLAG_SUFFIX_REMOVED;
@@ -627,6 +837,7 @@ int TranslateWord3(Translator *tr, char *word_start, WORD_TAB *wtab, int wtab_re
 
 								if ((end_type != 0) && !(end_type & SUFX_P)) {
 									// there is another suffix
+									suffix_from = EndingStart(wordx, wordx + strcspn(wordx, " "), end_type & 0x3f);
 									end_flags = RemoveEnding(tr, wordx, end_type, NULL);
 									more_suffixes = true;
 								}
@@ -650,6 +861,8 @@ int TranslateWord3(Translator *tr, char *word_start, WORD_TAB *wtab, int wtab_re
 
 				if ((end_type1 & SUFX_T) == 0) {
 					// the default is to add the suffix and then determine the word's stress pattern
+					stem_count = CountSourcePhonemes(phonemes);
+					suffix_count = CountSourcePhonemes(end_phonemes);
 					AppendPhonemes(tr, phonemes, N_WORD_PHONEMES, end_phonemes);
 					end_phonemes[0] = 0;
 				}
@@ -711,6 +924,7 @@ int TranslateWord3(Translator *tr, char *word_start, WORD_TAB *wtab, int wtab_re
 		ix = strlen(word_phonemes);
 		end_phonemes[N_WORD_PHONEMES-1-ix] = 0; // ensure no buffer overflow
 		strcpy(&word_phonemes[ix], end_phonemes);
+		suffix_count = CountSourcePhonemes(end_phonemes);
 	}
 
 	if (wflags & FLAG_LAST_WORD) {
@@ -793,6 +1007,32 @@ int TranslateWord3(Translator *tr, char *word_start, WORD_TAB *wtab, int wtab_re
 
 	dictionary_flags[0] |= was_unpronouncable;
 	memcpy(word_start, word_copy2, word_copy_length);
+
+	// Compose the parts' letter sources, in the order word_phonemes spells
+	// them; any count that does not add up leaves the word's sources unknown.
+	// A dictionary phrase covers later words too, which these offsets cannot
+	// say (TranslateWord2 splits phrases at their || instead).
+	rule_source_sink = NULL;
+	if (stem_count < 0)
+		stem_count = CountSourcePhonemes(phonemes);
+	if (suffix_from == NULL)
+		suffix_from = word_end;
+	bool phrase = (dictionary_flags[0] & FLAG_SKIPWORDS) && (dictionary_skipwords > 0);
+	if (!phrase && !word_letters_moved && (n_unpron_sources <= N_WORD_SOURCES) && (n_prefix_sources <= N_WORD_SOURCES)) {
+		int n = 0;
+		for (ix = 0; ix < n_unpron_sources && n < N_WORD_SOURCES; ix++)
+			word_sources[n++] = unpron_sources[ix];
+		for (ix = 0; ix < n_prefix_sources && n < N_WORD_SOURCES; ix++)
+			word_sources[n++] = prefix_sources[ix];
+		if (!found && stem_rules_valid && (n_stem_rules <= N_WORD_SOURCES) && (SourceCount(stem_rules, n_stem_rules) == stem_count)) {
+			for (ix = 0; ix < n_stem_rules && n < N_WORD_SOURCES; ix++)
+				word_sources[n++] = stem_rules[ix];
+		} else if (!(found && (suffix_count == 0) && AddMarkedParts(word_sources, &n, phonemes, stem_from, suffix_from)))
+			AddSource(word_sources, &n, stem_count, stem_from, suffix_from);
+		AddSource(word_sources, &n, suffix_count, suffix_from, word_end);
+		if ((n <= N_WORD_SOURCES) && (SourceCount(word_sources, n) == CountSourcePhonemes(word_phonemes)))
+			n_word_sources = n;
+	}
 	return dictionary_flags[0];
 }
 

@@ -399,7 +399,11 @@ une	$nounf $u+
 
 
 // conjonctions
-mais	$u+
+// The rules give no liaison to plural -s, -x, -t, -ent, -ez, -ais and -ait
+// endings, because on nouns and lexical verbs speakers don't make it (lait
+// est, mômes autorisés, choisissez un). Function words and the few
+// adjectives that do liaise spell out their liaison consonant here.
+mais	mEz2 $u+
 ou	u $u $brk
 eh	 $u+ $brk
 en	$u
@@ -412,7 +416,7 @@ toutefois  $u+
 afin	afE~ $u+ $brk
 avant $u+
 après  aprEz2 $u+
-(temps en temps)	tA~zA~tA~
+(temps en temps)	tA~z||+A~||+tA~
 ainsi $u+
 alors	alOr $u+
 aussi $u+
@@ -428,15 +432,15 @@ lorsque	   lOrsk=@ $u+
 puisque	   pyisk=@ $u+
 presque	   prEsk=@ $u+
 que	  $u+
-(parce que) 	   parsk@ $u+
-(parce qu'il) 	   parskil $u+
-(parce qu'ils) 	   parskilz2 $u+
-(parce qu'elle) 	   parskEl $u+
-(parce qu'elles) 	   parskElz2 $u+
-(parce qu'on) 	   parskO~n2 $u+
+(parce que) 	   pars||+k@ $u+
+(parce qu'il) 	   pars||+kil $u+
+(parce qu'ils) 	   pars||+kilz2 $u+
+(parce qu'elle) 	   pars||+kEl $u+
+(parce qu'elles) 	   pars||+kElz2 $u+
+(parce qu'on) 	   pars||+kO~n2 $u+
 tant	tA~t2 $u+
-(tant mieux)	tA~mjY $u+
-(tant pis)	tA~pi $u+
+(tant mieux)	tA~||+mjY $u+
+(tant pis)	tA~||+pi $u+
 qui	   $verbf $u+
 quoique	   $u
 quant	   kA~t2 $u
@@ -447,10 +451,10 @@ tu	$u+ $verbf
 il 	$u+ $verbf
 elle	$u+ $verbf
 y	$u+ $verbf
-nous	$u+ $verbf
-vous	$u+ $verbf
-elles	$u+ $verbf
-ils	$u+ $verbf
+nous	nuz2 $u+ $verbf
+vous	vuz2 $u+ $verbf
+elles	Elz2 $u+ $verbf
+ils	ilz2 $u+ $verbf
 eux	Yz2 $u+
 on	O~n2 $u+ $verbf
 me	$u $verbf
@@ -499,26 +503,27 @@ leur	$u $nounf
 leur	$u $verb $verbextend
 (la leur)	la-||lYr $u+ $verbf
 (le leur)	l@-||lYr $u+ $verbf
-nos	$u $nounf
-vos	$u $nounf
-leurs	$u+ $nounf
-leurs	$u $verb $verbextend
+nos	noz2 $u $nounf
+vos	voz2 $u $nounf
+(états unis)	etaz||yni	// the plural -s of a noun is silent, except here
+leurs	lWrz2 $u+ $nounf
+leurs	lWrz2 $u $verb $verbextend
 (les leur)	le-||lYr $u+ $verbf
 (les leurs)	le-||lYr $u+ $verbf
 
 // prepositions
-de $u $nounf
+de $u // no $nounf: after de, son is the possessive (de son âge), not the noun
 du	dy- $u $nounf
 des	de-z2 $u $nounf
 
 
 à	a $u+
 au	$u $nounf
-aux	$u $nounf
+aux	oz2 $u $nounf
 
 autour	otur $u+
 autre	$u+
-autres	$u+
+autres	otrz2 $u+
 dans	dA~z2 $u+
 vers	vEr $u+
 vers	$noun
@@ -536,15 +541,16 @@ entre	$u+
 entre	$verb
 contre	$u+
 chaque	$u+
-chez $u+
-plusieurs $u+
+chez	Sez2 $u+
+plusieurs	plyzjWrz2 $u+
 durant	$u+
 avec	$u+ $brk
-sans	$u+
+sans	sA~z2 $u+
 trop	trop2 $u+
-assez	$u+
+assez	asez2 $u+
 beaucoup	bokup2 $u+
 peu	$u+
+moins	mwE~z2
 très	trEz2 $u+
 près	prEz2 $u+
 loin	$u+
@@ -555,9 +561,11 @@ pas	p'az2 $u+
 pas	pa $noun
 point	$u+
 point	$noun
-plus	$u+
+plus	plyz2 $u+
+(en plus)	A~||plys	// "in addition": always [plys]
+(plus en plus)	plyz||A~||ply	// but not de plus en plus
 guère	$u+
-jamais $u+
+jamais	ZamEz2 $u+
 toujours	$u+
 non	nO~ $u+
 oui	_|wi $u+
@@ -572,12 +580,15 @@ pourquoi	$u+
 pourtant	$u+
 
 // auxillary verbs  (be, have, can, etc)
-suis		 $u+ $verb
+suis		syiz2 $u+ $verb
 es		Ez2  $u+
 est	Et2 $u+
-sommes	$u+ $verb
-êtes	$u+ $verb
-sont	$u+ $verb
+sommes	sOmz2 $u+ $verb	// $verb: not the noun (des sommes)
+êtes	Etz2 $u+	// always verbs, so after a noun too: les enfants sont en retard
+sont	sO~t2 $u+
+étais	etEz2
+était	etEt2
+étaient	etEt2
 
 fus	$u+	$verb
 fut	fyt2 $u+	$verb
@@ -590,12 +601,25 @@ sois	$u+	$verb
 soit	$u+
 
 ai	$u+	$verb
-(ai je)	EZ	$u+
+(ai je)	E||+Z	$u+
 as	as
 as	az2	$u+	$verb
-(as tu)	aty
+(as tu)	a||+ty
 a	$u+	$verb
-ont	$u+	$verb
+avons	avO~z2
+avez	avez2
+ont	O~t2 $u+
+avais	avEz2
+avait	avEt2
+avaient	avEt2
+
+// aller, pouvoir, devoir, vouloir
+vais	vEz2
+vont	vO~t2
+peux	pYz2
+veux	vYz2
+dois	dwaz2
+doit	dwat2
 
 eu	y $u+
 eue	y $u+
@@ -616,14 +640,15 @@ aies	$u+	$verb
 ait	$u+	$verb
 aient	$u+
 
-d'est	d'Est
+d'est	d||+'Est
 ès	Es $u
 
 // some common adjectives and adverbs
 
 quel	$u+
 quelle	$u+
-quelles	$u+
+quels	kElz2 $u+
+quelles	kElz2 $u+
 quelque	kElk=@ $u+
 quelques	kElk=@z2 $u+
 tel	$u+
@@ -633,15 +658,65 @@ tout	t'ut2 $u+
 tous	$u+
 toute	t'ut $u+
 toutes	t'utz2 $u+
-(tout le monde)	tulmO~d
-(tout le temps)	tultA~
-rien	ri'E~n2 $u+
+(tout le monde)	tu||+l||+mO~d
+(tout le temps)	tu||+l||+tA~
+rien	rj'E~n2 $u+
+
+deux	dYz2
+trois	trwaz2
+cent	sA~t2
+cents	sA~z2
+vingts	vE~z2
+
+// adjectives that come before their noun keep their liaison
+gros	groz2
+mauvais	movEz2
+vieux	vjYz2
+faux	foz2
+petits	p@tiz2
+grands	grA~z2
+bon	bO~2n2
+ancien	A~sjE~2n2
+bons	bO~z2
+beaux	boz2
+nouveaux	nuvoz2
+premiers	pr@mjez2
+derniers	dErnjez2
+pleins	plE~z2
+prochains	proSE~z2
+anciens	A~sjE~z2
+certains	sErtE~z2
+longs	lO~z2
+seuls	sWlz2
+meilleurs	mEjWrz2
+jeunes	ZWnz2
+nombreux	nO~brYz2
+différents	diferA~z2
+petites	p@titz2
+grandes	grA~dz2
+bonnes	bOnz2
+belles	bElz2
+nouvelles	nuvElz2
+vieilles	vjEjz2
+mauvaises	movEz
+grosses	grosz2
+premières	pr@mjErz2
+dernières	dErnjErz2
+pleines	plEnz2
+prochaines	proSEnz2
+anciennes	A~sjEnz2
+certaines	sErtEnz2
+longues	lO~gz2
+seules	sWlz2
+meilleures	mEjWrz2
+nombreuses	nO~brYz
+fausses	fosz2
+différentes	diferA~tz2
 
 // Letters which can be words
 //===========================
 a	a $atend $only
 à	a $atend $only
-y       _|igr'Ek $atend $only
 ô	$atend
 
 
@@ -658,7 +733,7 @@ poing     pwE~
 ressent          r@s'A~t2
 riz       ri
 sphincter           sfE~ktEr
-sous	$u+
+sous	suz2 $u+
 sur	$u+
 tennis	tenis
 tunis           tynis
@@ -675,7 +750,7 @@ tunis           tynis
 
 
 (n'est ce pas)   n'Es||p'az2
-(qu'est ce que)  kEsk@ $u
+(qu'est ce que)  kE||+s||+k@ $u
 absent        absA~
 adam	adA~
 adams	adams
@@ -806,7 +881,7 @@ scanners	skanWr
 shampoing	SA~pwE~
 sir	_^_en
 souris       suri
-stocker	stoker2
+stocker	stOke	// an infinitive in -er never liaises
 sus       sys
 sus       sy $verb
 sushi	suSi
@@ -830,8 +905,8 @@ gens	      ZA~
 mens	      mA~z2
 sens	      sA~s
 sens	      sA~z2 $verb
-(sud est)       sydEst
-(nord est)      norEst
+(sud est)       syd||+Est
+(nord est)      nor||+Est
 
 // ut (t is said)
 août		ut

@@ -40,9 +40,12 @@ void DecodePhonemes(const char *inptr, char *outptr);
 char *WritePhMnemonic(char *phon_out, PHONEME_TAB *ph, PHONEME_LIST *plist, int use_ipa, int *flags);
 char *WritePhMnemonicWithStress(char *phon_out, PHONEME_TAB *ph, PHONEME_LIST *plist, int use_ipa, int *flags);
 const char *GetTranslatedPhonemeString(int phoneme_mode);
-// sink(rendered byte offset, zero-based original character index, length).
-// A zero length means that attribution for this clause is uncertain.
-const char *GetTranslatedPhonemeStringWithSource(int phoneme_mode, void (*sink)(int, int, int));
+// Calls sink(rendered byte offset, zero-based original character index, length,
+// letters index, letters length) once per rendered phoneme, at the offset where
+// its text starts: the source word it was translated from, and the letters of
+// that word it was spoken from (the whole word when they are not known). A zero
+// length means the source is unknown.
+const char *GetTranslatedPhonemeStringWithSource(int phoneme_mode, void (*sink)(int, int, int, int, int));
 int GetVowelStress(Translator *tr, unsigned char *phonemes, signed char *vowel_stress, int *vowel_count, int *stressed_syllable, int control);
 int IsVowel(Translator *tr, int letter);
 void SetWordStress(Translator *tr, char *output, unsigned int *dictionary_flags, int tonic, int control);

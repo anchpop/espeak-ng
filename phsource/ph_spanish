@@ -111,8 +111,9 @@ endphoneme
 phoneme d
   vcd dnt stp
 
-  IF nextPh(isVowel) OR nextPh(isRhotic) OR nextPh(j) THEN
-    IF prevPh(isPause) OR prevPh(isNasal) OR prevPh(l) THEN
+  IF nextPh(isVowel) OR nextPh(isRhotic) OR nextPh(j) OR nextPh(w) THEN
+    // l before a consonant has already become l/ (el dedo)
+    IF prevPh(isPause) OR prevPh(isNasal) OR prevPh(l) OR prevPh(l/) THEN
     ELSE
       ChangePhoneme(D)
     ENDIF

@@ -93,6 +93,15 @@ _tld	t'Ild@
 v	faU
 x	Iks
 
+// Acronyms that are spelled even when they make up a whole clause, where
+// capitals would otherwise be read as a word ("Centerville, USA.")
+USA	$abbrev
+KI	$abbrev
+CIA	$abbrev
+ARD	$abbrev
+FAU	$abbrev
+VIP	vIp
+
 // Alphabets
 _ar	ar'AbIS
 _cyr	ky:r'IlIS
@@ -271,7 +280,7 @@ noch	$u
 (nicht mehr)	n'ICt||,me:r
 (nicht mehr)	n,ICt||m'e:r	$atend
 (nicht nur)	n'ICt||n'u:r	$pause
-(gar nicht)	g,A:rn'ICt
+(gar nicht)	g,A:r||+n'ICt
 
 // should these be in the Rules if they can be a prefix in a
 // compound verb ?
@@ -305,7 +314,7 @@ ihr	i:r	$u
 euch		$u+	$only
 man	man	$u	$only
 sich	zIC	$u	$only
-(es ist)	%Es%Ist
+(es ist)	%Es||+%Ist
 
 
 daß	das	$u+
@@ -990,8 +999,12 @@ voigt	fo:kt
 wahrscheinlich	$2
 warum	vA:r'Um
 wasserung	vas@rUN    // because -ung isn't marked as a suffix
-weg	v'Ek
+// The adverb only as a whole word: after a prefix or with an ending it is
+// the stem of bewegen (beweg, bewege), read by the rules. A capital at the
+// start of a clause is the adverb too: "Weg von mir!", "Weg ist er."
+weg	v'Ek	$only
 Weg	v'e:g		$capital
+weg	v'Ek	$only $capital $atstart
 weither	vaIth'Er
 weitum	vaIt_|'Um
 willkommen	$2

@@ -518,6 +518,7 @@ static const MNEM_TAB reserved_phonemes[] = {
 	{ "@",      phonSCHWA },
 	{ "@-",     phonSCHWA_SHORT },
 	{ "||",     phonEND_WORD },
+	{ "||+",    phonSOURCE_BREAK },
 	{ "1",      phonDEFAULTTONE },  // (numeral 1)  default tone (for tone language)
 	{ "#X1",    phonCAPITAL },      // capital letter indication
 	{ "?",      phonGLOTTALSTOP },  // glottal stop

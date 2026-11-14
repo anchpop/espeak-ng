@@ -180,6 +180,8 @@ typedef struct {
 	unsigned char tone_ph;    // tone phoneme to use with this vowel
 	int source_start;        // original clause character range, on every phone
 	int source_end;          // exclusive; zero means no spoken source
+	int letters_start;       // the part of that range the phone was spoken from,
+	int letters_end;         // when known (see WORD_SOURCE); zero otherwise
 } PHONEME_LIST2;
 
 #define PHLIST_START_OF_WORD     1
@@ -197,6 +199,8 @@ typedef struct {
 	unsigned char tone_ph;    // tone phoneme to use with this vowel
 	int source_start;        // original clause character range, on every phone
 	int source_end;          // exclusive; zero means no spoken source
+	int letters_start;       // the part of that range the phone was spoken from,
+	int letters_end;         // when known (see WORD_SOURCE); zero otherwise
 
 	PHONEME_TAB *ph;
 	unsigned int length;  // length_mod
