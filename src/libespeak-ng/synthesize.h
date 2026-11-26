@@ -178,6 +178,10 @@ typedef struct {
 	unsigned short sourceix;  // ix into the original source text string, only set at the start of a word
 	unsigned char wordstress; // the highest level stress in this word
 	unsigned char tone_ph;    // tone phoneme to use with this vowel
+	int source_start;        // original clause character range, on every phone
+	int source_end;          // exclusive; zero means no spoken source
+	int letters_start;       // the part of that range the phone was spoken from,
+	int letters_end;         // when known (see WORD_SOURCE); zero otherwise
 } PHONEME_LIST2;
 
 #define PHLIST_START_OF_WORD     1
@@ -193,6 +197,10 @@ typedef struct {
 	unsigned short sourceix;  // ix into the original source text string, only set at the start of a word
 	unsigned char wordstress; // the highest level stress in this word
 	unsigned char tone_ph;    // tone phoneme to use with this vowel
+	int source_start;        // original clause character range, on every phone
+	int source_end;          // exclusive; zero means no spoken source
+	int letters_start;       // the part of that range the phone was spoken from,
+	int letters_end;         // when known (see WORD_SOURCE); zero otherwise
 
 	PHONEME_TAB *ph;
 	// Resolved while the word's phoneme table is active. tone_ph is only a

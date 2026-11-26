@@ -211,6 +211,7 @@ phoneme_feature_t phoneme_feature_from_string(const char *feature);
 #define phonSCHWA       13
 #define phonSCHWA_SHORT 14
 #define phonEND_WORD    15
+#define phonSOURCE_BREAK 16     // || without the word boundary: source attribution only
 #define phonDEFAULTTONE 17
 #define phonCAPITAL     18
 #define phonGLOTTALSTOP 19

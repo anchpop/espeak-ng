@@ -107,6 +107,31 @@ unsigned int embedded_list[N_EMBEDDED_LIST];
 // the source text of a single clause (UTF8 bytes)
 static char source[N_TR_SOURCE+40]; // extra space for embedded command & voice change info at end
 
+// The clause's word buffer (TranslateClause's sbuf) while it is translated,
+// and parallel to it the original character index (as in WORD_TAB
+// source_start) each byte was written from; 0 for inserted spaces.
+static const char *clause_sbuf;
+static int sbuf_source[N_TR_SOURCE];
+
+// The original characters of the word bytes [from, to) of the clause buffer,
+// into *start and *end; false if none of them has one.
+static bool LetterSource(const char *from, const char *to, int *start, int *end)
+{
+	int first = 0, last = 0;
+	for (const char *q = from; q < to; q++) {
+		int original = sbuf_source[q - clause_sbuf];
+		if (original <= 0)
+			continue;
+		if (!first || original < first)
+			first = original;
+		if (original + 1 > last)
+			last = original + 1;
+	}
+	*start = first;
+	*end = last;
+	return first > 0;
+}
+
 int n_replace_phonemes;
 REPLACE_PHONEMES replace_phonemes[N_REPLACE_PHONEMES];
 
@@ -322,6 +347,8 @@ static void SetPlist2(PHONEME_LIST2 *p, unsigned char phcode)
 	p->tone_ph = 0;
 	p->synthflags = embedded_flag;
 	p->sourceix = 0;
+	p->source_start = p->source_end = 0;
+	p->letters_start = p->letters_end = 0;
 	embedded_flag = 0;
 }
 
@@ -583,6 +610,44 @@ static int TranslateWord2(Translator *tr, char *word, WORD_TAB *wtab, int wtab_r
 			pre_pause = 1;
 	}
 
+	// Dictionary phrases consume subsequent WORD_TAB entries as one pronunciation.
+	// When the phrase spells a || (a word boundary) or ||+ (no boundary: the
+	// phrase is pronounced as one word) before each consumed word
+	// ("(en plus) A~||plys", "(in the) %In||+D@2"), each word's phonemes keep
+	// that word's source; otherwise the phrase owns all.
+	int source_start = wtab->source_start;
+	int source_end = wtab->source_end;
+	// Only a phrase that was used (FLAG_SKIPWORDS, as TranslateClause checks)
+	// consumes words: a phrase entry whose conditions failed ("(it is)
+	// $atend" mid-clause) can leave dictionary_skipwords set.
+	int consumed_words = !(flags & FLAG_SKIPWORDS) ? 0
+	                     : dictionary_skipwords < wtab_remaining ? dictionary_skipwords : wtab_remaining - 1;
+	int word_breaks = 0;
+	for (unsigned char *q = p; *q; q++)
+		word_breaks += (*q == phonEND_WORD) || (*q == phonSOURCE_BREAK);
+	int split_phrase = consumed_words > 0 && word_breaks == consumed_words;
+	int phrase_word = 0;
+	for (int consumed = 1; !split_phrase && consumed <= consumed_words; consumed++) {
+		if (wtab[consumed].source_end > source_end)
+			source_end = wtab[consumed].source_end;
+	}
+
+	// Narrow each phoneme's source to the letters it was spoken from, when
+	// TranslateWord3 knows them for exactly these phonemes. It never does for
+	// a dictionary phrase; a word combined with the next (CombineFlag) was
+	// translated in place as one hyphenated word, so its letters cover both.
+	int n_sources = 0;
+	if ((n_word_sources > 0) && (word_sources_base == word)
+	    && (word >= clause_sbuf) && (word < clause_sbuf + N_TR_SOURCE)) {
+		int count = 0;
+		for (int i = 0; i < n_word_sources; i++)
+			count += word_sources[i].count;
+		if (count == CountSourcePhonemes((char *)p))
+			n_sources = n_word_sources;
+	}
+	int source_part = 0;
+	int source_left = n_sources ? word_sources[0].count : 0;
+
 	stress = 0;
 	next_stress = 1;
 	srcix = 0;
@@ -670,6 +735,8 @@ static int TranslateWord2(Translator *tr, char *word, WORD_TAB *wtab, int wtab_r
 			ph_list2[n_ph_list2].phcode = ph_code;
 			ph_list2[n_ph_list2].stresslevel = 0;
 			ph_list2[n_ph_list2].sourceix = 0;
+			ph_list2[n_ph_list2].source_start = source_start;
+			ph_list2[n_ph_list2].source_end = source_end;
 			ph_list2[n_ph_list2].synthflags = 0;
 			ph_list2[n_ph_list2++].tone_ph = *p;
 			SelectPhonemeTable(*p);
@@ -699,6 +766,19 @@ static int TranslateWord2(Translator *tr, char *word, WORD_TAB *wtab, int wtab_r
 			// Don't add this phoneme to the list, but make sure the next phoneme has
 			// a newword indication
 			srcix = source_ix+1;
+			if (split_phrase && phrase_word < consumed_words) {
+				phrase_word++;
+				source_start = wtab[phrase_word].source_start;
+				source_end = wtab[phrase_word].source_end;
+			}
+		} else if (ph_code == phonSOURCE_BREAK) {
+			// a ||+ in a dictionary phrase: the next phonemes are the next
+			// word's, still in the same phonological word
+			if (split_phrase && phrase_word < consumed_words) {
+				phrase_word++;
+				source_start = wtab[phrase_word].source_start;
+				source_end = wtab[phrase_word].source_end;
+			}
 		} else if (ph_code == phonX1) {
 			// a language specific action
 				flags |= FLAG_DOUBLING;
@@ -708,6 +788,18 @@ static int TranslateWord2(Translator *tr, char *word, WORD_TAB *wtab, int wtab_r
 			ph_list2[n_ph_list2].synthflags = embedded_flag | found_dict_flag;
 			embedded_flag = 0;
 			ph_list2[n_ph_list2].sourceix = srcix;
+			ph_list2[n_ph_list2].source_start = source_start;
+			ph_list2[n_ph_list2].source_end = source_end;
+			ph_list2[n_ph_list2].letters_start = 0;
+			ph_list2[n_ph_list2].letters_end = 0;
+			if (n_sources && IsSourcePhoneme(ph_code)) {
+				while ((source_left == 0) && (source_part + 1 < n_sources))
+					source_left = word_sources[++source_part].count;
+				const WORD_SOURCE *part = &word_sources[source_part];
+				LetterSource(word + part->start, word + part->end,
+				             &ph_list2[n_ph_list2].letters_start, &ph_list2[n_ph_list2].letters_end);
+				source_left--;
+			}
 			srcix = 0;
 
 			if (ph->type == phVOWEL) {
@@ -1116,6 +1208,9 @@ void TranslateClauseWithTerminator(Translator *tr, int *tone_out, char **voice_c
 	int word_count = 0; // index into words
 
 	char sbuf[N_TR_SOURCE];
+
+	clause_sbuf = sbuf;
+	memset(sbuf_source, 0, sizeof(sbuf_source));
 
 	int terminator;
 	int tone;
@@ -1653,9 +1748,12 @@ void TranslateClauseWithTerminator(Translator *tr, int *tone_out, char **voice_c
 
 				if (pre_pause > 0) {
 					// insert an extra space before the word, to prevent influence from previous word across the pause
-					for (j = ix; j > words[word_count].start; j--)
+					for (j = ix; j > words[word_count].start; j--) {
 						sbuf[j] = sbuf[j-1];
+						sbuf_source[j] = sbuf_source[j-1];
+					}
 					sbuf[j] = ' ';
+					sbuf_source[j] = 0;
 					words[word_count].start++;
 					ix++;
 				}
@@ -1680,8 +1778,21 @@ void TranslateClauseWithTerminator(Translator *tr, int *tone_out, char **voice_c
 				space_inserted = false;
 			}
 		} else {
-			if ((ix < (N_TR_SOURCE - 4)))
-				ix += utf8_out(c, &sbuf[ix]);
+			if ((ix < (N_TR_SOURCE - 4))) {
+				// Attribute each emitted source character before transformations of
+				// sbuf change its byte offsets. Apostrophes may have no charix entry;
+				// the neighboring letters still delimit their containing word.
+				int original = charix[source_index];
+				if (original > 0) {
+					if (!words[word_count].source_start)
+						words[word_count].source_start = original;
+					words[word_count].source_end = original + 1;
+				}
+				int nbytes = utf8_out(c, &sbuf[ix]);
+				for (j = 0; j < nbytes; j++)
+					sbuf_source[ix + j] = original > 0 ? original : 0;
+				ix += nbytes;
+			}
 		}
 		if (pre_pause_add > pre_pause)
 			pre_pause = pre_pause_add;
@@ -1916,6 +2027,7 @@ static int CalcWordLength(int source_index, int charix_top, short int *charix, W
 
 	for (j = source_index; j < charix_top && charix[j] <= 0; j++); // skip blanks
 	words[word_count].sourceix = charix[j];
+	words[word_count].source_start = words[word_count].source_end = 0;
 	k = 0;
 	while (charix[j] != 0) {
 		// count the number of characters (excluding multibyte continuation bytes)

@@ -42,6 +42,7 @@
 #include "synthdata.h"                     // for PhonemeCode, InterpretPhoneme
 #include "synthesize.h"                    // for STRESS_IS_PRIMARY, phoneme...
 #include "translate.h"                     // for Translator, utf8_in, LANGU...
+#include "translateword.h"                 // for rule_source_sink
 
 static int LookupFlags(Translator *tr, const char *word, unsigned int flags_out[2]);
 static void DollarRule(char *word[], char *word_start, int consumed, int group_length, char word_buf[N_WORD_BYTES], Translator *tr, int command, int *failed, int *add_points);
@@ -521,7 +522,7 @@ char *WritePhMnemonic(char *phon_out, PHONEME_TAB *ph, PHONEME_LIST *plist, int 
 	char *p;
 	PHONEME_DATA phdata;
 
-	if (ph->code == phonEND_WORD) {
+	if ((ph->code == phonEND_WORD) || (ph->code == phonSOURCE_BREAK)) {
 		// ignore
 		phon_out[0] = 0;
 		return phon_out;
@@ -632,7 +633,32 @@ char *WritePhMnemonicWithStress(char *phon_out, PHONEME_TAB *ph, PHONEME_LIST *p
 }
 ////
 
+const char *GetPhonemeInventory(void)
+{
+	static char inventory[N_PHONEME_TAB * 48];
+	char *out = inventory;
+	for (int code = 0; code < n_phoneme_tab; code++) {
+		PHONEME_TAB *ph = phoneme_tab[code];
+		if (ph == NULL || ph->type < phVOWEL || ph->type > phNASAL)
+			continue;
+		for (unsigned int mnem = ph->mnemonic; mnem & 0xff; mnem >>= 8)
+			*out++ = mnem & 0xff;
+		*out++ = '\t';
+		out = WritePhMnemonic(out, ph, NULL, 1, NULL);
+		*out++ = '\n';
+	}
+	*out = 0;
+	return inventory;
+}
+
 const char *GetTranslatedPhonemeString(int phoneme_mode)
+{
+	return GetTranslatedPhonemeStringWithSource(phoneme_mode, NULL);
+}
+
+// Reports each rendered phoneme's source range to the sink (see dictionary.h).
+// Rendering without a sink is unchanged.
+const char *GetTranslatedPhonemeStringWithSource(int phoneme_mode, void (*source_sink)(int, int, int, int, int))
 {
 	/* Called after a clause has been translated into phonemes, in order
 	   to display the clause in phoneme mnemonic form.
@@ -685,8 +711,19 @@ const char *GetTranslatedPhonemeString(int phoneme_mode)
 		plist = &phoneme_list[ix];
 
 		WritePhMnemonic(phon_buf2, plist->ph, plist, use_ipa, &flags);
-		if (plist->newword & PHLIST_START_OF_WORD && !(plist->newword & (PHLIST_START_OF_SENTENCE | PHLIST_START_OF_CLAUSE)))
+		int word_start = plist->newword & PHLIST_START_OF_WORD && !(plist->newword & (PHLIST_START_OF_SENTENCE | PHLIST_START_OF_CLAUSE));
+		if (word_start)
 			*buf++ = ' ';
+		if (source_sink && phon_buf2[0] && plist->type != phPAUSE && plist->ph->code != phonSWITCH) {
+			int known = plist->source_start > 0 && plist->source_end > plist->source_start;
+			// the letters, when known, lie within the word's range
+			int letters = known && plist->letters_start >= plist->source_start
+			              && plist->letters_end > plist->letters_start && plist->letters_end <= plist->source_end;
+			source_sink(phon_out_ix, plist->source_start + clause_start_char - 1,
+			            known ? plist->source_end - plist->source_start : 0,
+			            (letters ? plist->letters_start : plist->source_start) + clause_start_char - 1,
+			            letters ? plist->letters_end - plist->letters_start : (known ? plist->source_end - plist->source_start : 0));
+		}
 
 		if ((!plist->newword) || (separate_phonemes == ' ')) {
 			if ((separate_phonemes != 0) && (ix > 1)) {
@@ -1462,7 +1499,9 @@ void SetWordStress(Translator *tr, char *output, unsigned int *dictionary_flags,
 		if ((ph = phoneme_tab[phcode]) == NULL)
 			continue;
 
-		if (ph->type == phPAUSE)
+		if (phcode == phonSOURCE_BREAK)
+			; // attribution only, see TranslateWord2
+		else if (ph->type == phPAUSE)
 			tr->prev_last_stress = 0;
 		else if (((ph->type == phVOWEL) && !(ph->phflags & phNONSYLLABIC)) || (*p == phonSYLLABIC)) {
 			// a vowel, or a consonant followed by a syllabic consonant marker
@@ -2215,6 +2254,9 @@ int TranslateRules(Translator *tr, char *p_start, char *phonemes, int ph_size, c
 			fprintf(f_trans, "Translate '%s'\n", wordbuf);
 	}
 
+	if (rule_source_sink && !(word_flags & FLAG_UNPRON_TEST))
+		rule_source_sink(phonemes, NULL, NULL, NULL);
+
 	p = p_start;
 	tr->word_vowel_count = 0;
 	tr->word_stressed_count = 0;
@@ -2223,6 +2265,7 @@ int TranslateRules(Translator *tr, char *p_start, char *phonemes, int ph_size, c
 		end_phonemes[0] = 0;
 
 	while (((c = *p) != ' ') && (c != 0)) {
+		char *letters = p; // the letters this iteration translates
 		int wc_bytes = utf8_in(&wc, p);
 		if (IsAlpha(wc))
 			any_alpha++;
@@ -2242,6 +2285,8 @@ int TranslateRules(Translator *tr, char *p_start, char *phonemes, int ph_size, c
 			}
 			AppendPhonemes(tr, phonemes, ph_size, buf);
 			p += wc_bytes;
+			if (rule_source_sink)
+				rule_source_sink(phonemes, buf, letters, p);
 			continue;
 		} else {
 			digit_count = 0;
@@ -2317,6 +2362,7 @@ int TranslateRules(Translator *tr, char *p_start, char *phonemes, int ph_size, c
 								// not the only letter in the word
 								p2 = p-1;
 								p[-1] = ix;
+								WordLettersCompacted(p, n);
 								while ((p[0] = p[n]) != ' ')  p++;
 								while (n-- > 0) *p++ = ' '; // replacement character must be no longer than original
 
@@ -2327,6 +2373,8 @@ int TranslateRules(Translator *tr, char *p_start, char *phonemes, int ph_size, c
 								}
 
 								phonemes[0] = 0; // delete any phonemes which have been produced so far
+								if (rule_source_sink)
+									rule_source_sink(phonemes, NULL, NULL, NULL);
 								p = p_start;
 								tr->word_vowel_count = 0;
 								tr->word_stressed_count = 0;
@@ -2401,16 +2449,20 @@ int TranslateRules(Translator *tr, char *p_start, char *phonemes, int ph_size, c
 					}
 					strcpy(end_phonemes, match1.phonemes);
 					memcpy(p_start, word_copy, strlen(word_copy));
+					WordLettersRestored();
 					return match1.end_type;
 				}
 			}
 			if (match1.del_fwd != NULL)
 				*match1.del_fwd = REPLACED_E;
 			AppendPhonemes(tr, phonemes, ph_size, match1.phonemes);
+			if (rule_source_sink)
+				rule_source_sink(phonemes, match1.phonemes, letters, p);
 		}
 	}
 
 	memcpy(p_start, word_copy, strlen(word_copy));
+	WordLettersRestored();
 
 	return 0;
 }
@@ -3070,6 +3122,7 @@ int RemoveEnding(Translator *tr, char *word, int end_type, char *word_copy)
 				word_end[1] = word_end[0];
 				word_end[0] = word_end[-1];
 				word_end[2] = ' ';
+				word_letters_moved = true;
 			}
 		} else if (tr->translator_name == L('e', 'n')) {
 			// add 'e' to end of stem

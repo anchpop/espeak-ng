@@ -46,22 +46,26 @@
         а (_    a
         а (́   'V   
 
+// б, в, п and ф before a soft labial stay hard (вместе [vmʲ]). Their old
+// Moscow softening was never in the labels, because the ; phoneme used to
+// drop itself before a consonant; it no longer does, for ь (только, кровь).
+// (м has its own soft phoneme m;, which was always realized, and keeps it.)
 .group б
         б       b
 ?2      б (_    b
         б (Y    b;
         б (_    p
-        б (бY   b;
-        б (бвY  b;
-        б (бмY  b;
-        б (вY   b;
+        б (бY   b
+        б (бвY  b
+        б (бмY  b
+        б (вY   b
         б (кY   p
-        б (мY   b;
-        б (пY   p;
+        б (мY   b
+        б (пY   p
         б (сY   p
         б (тY   p
-        б (фY   p;
-        б (ффY  p;
+        б (фY   p
+        б (ффY  p
         б (хY   p
         б (хкY  p
         б (ч    p
@@ -73,16 +77,16 @@
 ?2      в (_    v-
         в (_    f
         в (Y    v;
-        в (бY   v;
-        в (вY   v;
-        в (вбY  v;
-        в (вмY  v;
+        в (бY   v
+        в (вY   v
+        в (вбY  v
+        в (вмY  v
         в (кY   f
-        в (мY   v;
-        в (п'   f;
+        в (мY   v
+        в (п'   f
         в (сY   f
         в (тY   f
-        в (ф'   f;
+        в (ф'   f
         в (хY   f
         в (хкY  f
         в (ч    f
@@ -186,10 +190,15 @@
         _) е       jI3     //second position
         т) е (ст   E%
         про) е (кт    E
-        ъ) е       je
-        ъ) е (_    jI3     //second position
-        ь) е       je
-        ь) е (_    jI3     //second position
+        // after ъ and ь the sign already supplies the j (ь (Y  j)
+        ъ) е       e
+        ъ) е (_    I3      //second position
+        ь) е       e
+        ь) е (_    I3      //second position
+?2      ъ) е       je
+?2      ъ) е (_    jI3
+?2      ь) е       je
+?2      ь) е (_    jI3
       прот) е (ст     e
         ест) е (ств       e // естественный, естествоиспытатель, естествознание...
         _) е ((́   'je   
@@ -218,6 +227,7 @@
 ?2      зч     SS
         з (Y    z;
         з (_    s
+        з (ь_   s;
         з (дY   z;
         з (ж    Z
         з (зY_  s;
@@ -310,14 +320,14 @@
 
 .group о
         о       o
-        ь) о       j8
+        ь) о       j8      // о is not in Y, so ь supplies no j here
         о (́   'o   
 
 .group п
         п       p
         п (Y    p;
         п (б    b
-        п (б'   b;
+        п (б'   b
         п (г    b
         п (гY   b
         п (д    b
@@ -326,18 +336,17 @@
         п (ж    b
         п (з    b
         п (зY   b
-        п (мY   p;
-        п (пY   p;
-        п (пмY  p;
-        п (пфY  p;
-        п (фY   p;
-        п (ффY  p;
+        п (мY   p
+        п (пY   p
+        п (пмY  p
+        п (пфY  p
+        п (фY   p
+        п (ффY  p
 
 .group р
         р       r
         р (B    r;
         р (Y    r;
-        р (ь    RI^
 
 .group с
         с       s
@@ -422,7 +431,7 @@
         ф       f
         ф (Y    f;
         ф (б    v
-        ф (б'   v;
+        ф (б'   v
         ф (гY   v
         ф (г    v
         ф (дB   v
@@ -431,11 +440,11 @@
         ф (ж    v
         ф (зY   v
         ф (з    v
-        ф (мY   f;
-        ф (пY   f;
-        ф (пмY  f;
-        ф (пфY  f;
-        ф (фY   f;
+        ф (мY   f
+        ф (пY   f
+        ф (пмY  f
+        ф (пфY  f
+        ф (фY   f
 
 .group х
         х       x
@@ -530,6 +539,8 @@
         щ (зY   Z;
         щ (з    Z;
           помо) щ (ник             S
+// The sign supplies the j before a vowel, so the vowel rules after ъ/ь have
+// none. ?2 (ru-LV) breaks instead, so its е ю я rules after a sign keep it.
 .group ъ
         ъ (Y    j
 ?2      ъ (Y    _|
@@ -551,24 +562,28 @@
 .group ю
         ю       u"
      A) ю       ju
-     ъ) ю       ju
-     ь) ю       ju
+     ъ) ю       u
+     ь) ю       u
      _) ю       ju
         _) ю ((́   'ju   
         A) ю ((́   'ju   
         C) ю ((́   'u"   
         A(́) ю   ju   
-      ъ) ю(́     'ju
-       ь) ю(́    'ju
+      ъ) ю(́     'u
+       ь) ю(́    'u
+?2   ъ) ю       ju
+?2   ь) ю       ju
+?2    ъ) ю(́     'ju
+?2     ь) ю(́    'ju
 
 .group я
         я       V       // TODO: in unstressed position it sometimes sounds more like [i] than like [V]
      A) я       ja
      A) я (_    ja      //second position
-     ъ) я       ja
-     ъ) я (_    ja      //second position
-     ь) я       ja
-     ь) я (_    ja      //second position
+     ъ) я       a
+     ъ) я (_    a       //second position
+     ь) я       a
+     ь) я (_    a       //second position
      _) я       ja      //second position
         я (_    V
         _) я ((́   'ja   
@@ -576,9 +591,16 @@
         C) я ((́   'V   
         A(́) я   ja   
         A(́) я (_   ja   
-        ъ) я(́     'ja
-        ъ) я ((́_     'ja
-       ь)   я(́    'ja
+        ъ) я(́     'a
+        ъ) я ((́_     'a
+       ь)   я(́    'a
+?2   ъ) я       ja
+?2   ъ) я (_    ja
+?2   ь) я       ja
+?2   ь) я (_    ja
+?2      ъ) я(́     'ja
+?2      ъ) я ((́_     'ja
+?2     ь)   я(́    'ja
 
 .group ё
         ё      '8

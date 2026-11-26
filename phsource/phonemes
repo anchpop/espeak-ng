@@ -60,6 +60,11 @@ phoneme ||  //   End Word
   lengthmod 9  // no effect
 endphoneme
 
+phoneme ||+  //   Source break: in a dictionary phrase, the phonemes after it
+  pause      //   were spoken from the next word, but no word boundary
+  lengthmod 9  // separates them (unlike ||), so pronunciation is unchanged
+endphoneme
+
 phoneme _  //  Short pause
   pause
   starttype _ endtype _

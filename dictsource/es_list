@@ -315,9 +315,11 @@ a. c	antes||de||cristo		$text $capital $dot
 d. c	después||de||cristo		$text $capital $dot
 dña	doña		$text
 DNI			$abbrev
+ADN			$abbrev
+UFC			$abbrev
 dpto	departamento	$text
-dr	doctor		$text $capital $dot
-dra	doctora		$text $capital $dot
+dr	doctor		$text $dot
+dra	doctora		$text $dot
 (ee.uu)  Est'aDos||un'iDos
 ej	Ejemplo	$text $dot
 etc	etcétera	$text
@@ -334,20 +336,22 @@ pag	página	$text $dot
 Pte	presidente	$text $capital $dot
 SAR	su||alt'eTa||R2e'al		$abbrev
 SNM	soBre||el|niB'el||del||m'ar		$abbrev
-Sr	señor		$text $capital $dot
-Sra	señora		$text $capital $dot
-Sras	señoras		$text $capital $dot
-Sres	señores		$text $capital $dot
-Srta	señorita	$text $capital $dot
+Sr	señor		$text $dot
+Sra	señora		$text $dot
+Sras	señoras		$text $dot
+Sres	señores		$text $dot
+Srta	señorita	$text $dot
 SSS	serB'iTjo||soTj'al||sustitut'orjo		$abbrev
 tel	teléfono	$text $hasdot
 tqm	te||kj'ero||m'utSo
-Ud	usted		$text $capital $dot
-Uds	ustedes		$text $capital $dot
+Ud	usted		$text $dot
+Uds	ustedes		$text $dot
 //	(/ h)   por||'ora
 
 // pronunciation exceptions
 ser	s'e@-* $only // it's not a abbrev
+no	n'o	$allcaps	// a word, not an abbreviation to spell, when written in capitals
+ok	ok'eI
 vilmente b'ilm'ente
 cruelmente kr'welm'ente
 fielmente fj'elm'ente

@@ -89,17 +89,20 @@
         ae         aE        // maestro
         aim (K     E~        // faim
         ain (K     E~        // pain
-    Ct) ain (_     E~n2      // certain ami
-    ch) ain (_     E~n2      // prochain arret
+    Ct) ain (_     E~2n2     // certain ami
+    ch) ain (_     E~2n2     // prochain arret
         ai       E
       ai (_      e
 _bal)      ai (_      E
 _ess)      ai (_      E
 _vr)      ai (_      E
         aie      E
-        ais (_      Ez2
-        ait (_      Et2
-        aient      Et2
+        ais (_      E
+        ait (_      E
+        aient      E
+        ais (-      Ez2      // fais-y
+        ait (-      Et2      // fait-il, était-elle
+        aient (-    Et2
      f) ai (sA     @         // faisons faisan
         a (ilK     a
         am (L11      A~        // jambon, tampon
@@ -132,7 +135,7 @@ _vr)      ai (_      E
      s) aou (le    u         // saoule
         août       ut        // août
         août (i    aus       // aoûtien
-        aut (_     ot2
+        aut (_     o
         a (ô                 // saune
         au         o        // au, aux
         aud (_     o         // chaud
@@ -220,7 +223,7 @@ _)      be (L15A   _^_en
         c          k         // recoin donc
 zin)	c (_			g			// zinc
 
-        cient (_   sit2      // ils appr�ient, remercient.
+        cient (_   si        // ils appr�ient, remercient.
   effi) cient      sjA~      // coefficient
   défi) cient      sjA~      // déficient
         cast (_S4  kast      // podcast
@@ -249,7 +252,11 @@ zin)	c (_			g			// zinc
   _san) d (_       d
 
  _gran) d (_       t2        // grand ami, grand marchand
-   Cen) d (_       t2
+        d (-       t2        // inversion: prend-il, perd-elle
+   Cen) d (-       t2
+   Con) d (-       t2
+        d (s-                // prends-en, rends-moi, assieds-toi
+   Cen) d (_
    Con) d (_
    con) d (_       t2
   quen) d (_       t2
@@ -314,7 +321,7 @@ _eC)      e (CA++  E     // Evenement
    _cl) ef (_      e         // clef
      _) ein (K     ajn        // Einstein
         ein (K     E~        // peindre
-    pl) ein (_     E~n2      // plein emploi
+    pl) ein (_     E~2n2     // plein emploi
         e (il      E         // vieille
         ei         E         // neige
         e (oi               // asseoir
@@ -361,11 +368,11 @@ _eC)      e (CA++  E     // Evenement
   _dol) en (t_     A~        // dolent
     ol) en (t_     A~        // somnolent, violent
    Vol) en (t_               // somnolent, violent
-   Xol) ent (_     t2        // volent
-   eul) ent (_     t2        // veulent
+   Xol) ent (_               // volent
+   eul) ent (_               // veulent
     ul) en (t_     A~        // turbulent
-    Ccul) ent (_	t2
-   Vul) ent (_		t2
+    Ccul) ent (_
+   Vul) ent (_
  imCoC) en (t_     A~        // impotent
  inCoC) en (t_     A~        // innocent, indolent
 
@@ -375,7 +382,7 @@ XACcid) en (t_     A~        // accident, occident
   _ard) en (t_     A~        // ardent
   _arg) en (t_     A~        // argent
   _urg) en (t_     A~        // urgent
- V_urg) ent (_     t2        // urgent (verbe)
+ V_urg) ent (_               // urgent (verbe)
 
  _émin) en (t_     A~        // éminent
  immin) en (t_     A~        // imminent
@@ -383,18 +390,18 @@ XACcid) en (t_     A~        // accident, occident
    jac) en (t_     A~        // sous-jacent, adjacent
   _lat) en (t_     A~        // latent
 
- ig) ent (_     t2
- ilig) ent (_     A~t2
- llig) ent (_     A~t2
- ndig) ent (_     A~t2
-  tang) ent (_     A~t2        // tangent
+ ig) ent (_
+ ilig) ent (_     A~
+ llig) ent (_     A~
+ ndig) ent (_     A~
+  tang) ent (_     A~        // tangent
  @@ing) en (t_     A~        // astreingent, contingentindigent
 
    man) en (t_     A~        // permanent
   _pat) en (t_     A~        // patent
   rmam) en (t_     A~        // firmament
   verg) en (t_     A~        // convergent, divergent
- Vverg) ent (_     t2        // convergent, divergent (verbe)
+ Vverg) ent (_               // convergent, divergent (verbe)
 
  _serg) en (t_     A~        // sergent
 CACCim) en (t_     A~        // condiment, gentiment
@@ -415,26 +422,26 @@ CACCim) en (t_     A~        // condiment, gentiment
  ontin) en (t_     A~        // continent, incontinent
  _sArm) en (t_     A~        // sarment, serment
    erm) en (t_     A~        // ferment
- Vferm) ent (_     t2        // ferment, referment (verbe)
+ Vferm) ent (_               // ferment, referment (verbe)
   XArp) en (t_     A~        // arpent, serpent
   CArr) en (t_     A~        // conncurrent, torrent
-  Cerr) ent (_     t2        // ils serrent
+  Cerr) ent (_               // ils serrent
 _appar) en (t_     A~        // apparent
   spar) en (t_     A~        // transparent
   _par) en (t_     A~        // parent
- V_par) ent (_     t2        // parent (verbe)
+ V_par) ent (_               // parent (verbe)
   _var) en (t_     A~        // varent
   mitt) en (t_     A~        // intermittent
   énit) en (t_     A~        // pénitent
  tourm) en (t_     A~        // tourment
   Cflu) en (t_     A~        // affluent, confluent
- VCflu) ent (_     t2        // refluent, influent (verbe)
+ VCflu) ent (_               // refluent, influent (verbe)
 
   _tal) en (t_     A~        // talent
   ival) en (t_     A~        // équivalent
- Vival) ent (_     t2        // équivalent (verbe)
+ Vival) ent (_               // équivalent (verbe)
  xcell) en (t_     A~        // excellent
-Vxcell) ent (_     t2        // excellent
+Vxcell) ent (_               // excellent
 
   iCam) en (t_     A~
 testam) en (t_     A~
@@ -450,13 +457,13 @@ testam) en (t_     A~
    rum) en (t_     A~
 
   éCid) en (t_     A~
- VéCid) ent (_     t2
+ VéCid) ent (_
  Xtrid) en (t_     A~
  _flor) en (t_     A~
  _laur) en (t_     A~
 _mécont) en (t_    A~
  _cont) en (t_     A~
-_Vcont) ent (_     t2
+_Vcont) ent (_
     éC) en (t_     A~        // compétent
  _souv) en (t_     A~        // souvent
    Cud) en (t_     A~
@@ -465,8 +472,9 @@ _Vcont) ent (_     t2
 V_couv) en (t_               // elles couvent
 s_couv) en (t_               // elles couvent
 
-        ent (_     t2        // étaient mangent
-     A) ent (_     t2        // étaient mangent
+        ent (_               // étaient mangent
+        ent (-     t2        // disent-ils
+     A) ent (_               // étaient mangent
 
     Ci) en (K      E~        // rien, lien
     Ci) en (c      A~        // science
@@ -481,7 +489,7 @@ s_couv) en (t_               // elles couvent
         en (CA     A~        // pentathlon
         en (CC     A~        // entre
     sp) ens (_     Ens       // suspens
-    éC) ens (_     A~z2      // dépens démens
+    éC) ens (_     A~        // dépens démens
 
     _C) er (_      Er        // fer
    _Ch) er (_      Er        // cher
@@ -530,14 +538,18 @@ s_couv) en (t_               // elles couvent
     dg) et (_      Et        // Bridget, gadget
      k) et (_      Et
   tick) et (_      E
-     m) et (_      Et2
+     m) et (_      E
 
         eu         Y         // eu
         eu (CX    W         // neuf
         eu (CeX    W         // fleuve
+        eu (seX    Y         // heureuse, creuse, -euse (eu+s = ø)
+        eu (teX    Y         // meute, émeute, -eute (eu+t+e = ø)
+        eu (tr     Y         // neutre, feutre (eu+tr = ø)
+    _)  eu (L06    Y         // word-initial eu- (Greek prefix): eupraxie, euglène = ø
+        eu (L06    W         // peuple, meuble, aveugle (eu + obstruent+liquid cluster = œ)
         eu (Cer_    Y         // pleurer
         eu (i    W         // feuille
-        eu (CeX    Y        // meule
         eu (reX    W        // demeure
         eu (leX    W        // gueule
         eu (ler    Y        // gueuler
@@ -547,7 +559,7 @@ s_couv) en (t_               // elles couvent
 
      _) eut (_     yt2
         eut (_     Yt2
-        eux (_     Yz2
+        eux (_     Y
      _) extra (uP5 Ekstra
      _) extra (CP5 Ekstra
      _) eû         y         // eût
@@ -557,7 +569,8 @@ s_couv) en (t_               // elles couvent
         ey (C      E        // ceylan
         ey         Ej        // asseye
 
-        ez (_      ez2       // nez mangez chez
+        ez (_      e         // nez mangez chez
+        ez (-      ez2       // allez-y
 
      g) e (A                 // mangeons
      g) eu         W         // vengeur
@@ -577,7 +590,7 @@ s_couv) en (t_               // elles couvent
      _) e (C%      e         // effet, effectuer
         e (C_      E
         e (rC      E
-        es (_      z2
+        es (_
 
       e (ri_++		e
       e (ria_++		e
@@ -660,7 +673,7 @@ no)	ë (_	e		// canoë
     su) gg (Y      gZ        // suggérer suggestif
         gg         g         // agglomérer
     ai) gni        n^        // craignions châtaignier
-        gn         nj        // agneau
+        gn         nj        // agneau (nj = modal Hexagonal intervocalic realization; reverted from ɲ)
    _wa) gner (_    gnEr
   _sta) gn          gn
    dia) gn          gn
@@ -795,7 +808,7 @@ _quatrevin) gts (_ z2
      e) il (_      j
     gt) i (m       aj
      u) il (_      j         // deuil
- L01_f) ils (_     is        // fils (enfant)
+    _f) ils (_     is        // fils (enfant), wherever it is
 
         imm        im       // immaculé
         im (_      im        // karim
@@ -957,7 +970,7 @@ _re)	name		_^_en
         oeu        W         // voeu
         oeud       Y         // noeud
         oeufs (_   Y         // oeufs boeufs
-        oeu (x     Yz2       // voeux
+        oeu (x     Y         // voeux
         o (eC      o         // coefficient
      _) oi (gnon   o         // oignons
         oin (C     wE~
@@ -970,7 +983,7 @@ _re)	name		_^_en
 
         on (K      O~        // montre, vision
         on (n      O         // bonne, personne
-        on (t_     O~t2      // mont vont sont
+        on (t_     O~        // mont vont sont
     _m) ont (pAC   O~        // Montpellier
     _m) ont (m   O~
     _m) ont (rAal  O~        // Montreal
@@ -1014,6 +1027,8 @@ _re)	name		_^_en
         o (_       o         // zorro allégro
    gr) oss         os        // grosse, grossir
 
+        o (se_     o         // chose, rose, pose, dose (o-s + final mute e)
+        o (se      o         // choses, roseau (o + intervocalic s)
         o (Ce_     O         // pote
         o (CA      o         // otarie
         o (Che_    O         // poche, wisigothe, apostrophe
@@ -1150,7 +1165,8 @@ _C)        oy (X      _^_en     // boy, toy
 .group s
         s          s         // verser sien
 
-        s (_S1     z2
+        s (_S1     z0        // plural: silent, and keeps the stem's liaison silent too
+        s (-       z2        // vas-y, allons-y, prends-en
         stein (_   Stajn
 
      _) s' (P2v    s         // s'amène
@@ -1264,9 +1280,10 @@ L13)	ston (_		_^_en
      _) t (_       te
      -) t (-       t2
      _) t' (P2v    t
-    Vn) t (_       t2
-     A) t (-       t2
-   VCi) t (_       t2
+    Vn) t (_
+        t (-       t2        // inversion: dort-il, vient-il, sont-ils
+     n) t (-       t2
+   VCi) t (_
         t (_
   peti) t (_       t2
 
@@ -1314,11 +1331,12 @@ L13)	ston (_		_^_en
         th (ana         t
         th (aum         t
 
-        ts (_S1    z2        // silent at end of word unless next word starts with a vowel
+        ts (_S1    z0        // silent at end of word unless next word starts with a vowel
      C) t (_       t         // compost watt soft script malttact abrupt
     ki) t (_       t         // kit
      n) t (_
      r) t (_
+     r) t (-       t2        // dort-il, sort-elle
 
    aul) t (_                 // Renault
  grani) t (_       t
@@ -1350,6 +1368,7 @@ L13)	ston (_		_^_en
 
         t (ion     s         // programmation
      V) t (ion     t         // verbes
+     V) t (ionn    s         // mentionner, collectionne
   ache) t (ion     t         // achetions, rachetions
     ai) t (ion     t         // souhaitions, traitions
     oi) t (ion     t         // boitions
@@ -1361,6 +1380,7 @@ L13)	ston (_		_^_en
   CAnc) t (ion     s         // fonctionner, ponctionner
     Ce) t (ions    t         // jetions, rejetions
    Vec) t (ion     t         // respections
+   Vec) t (ionn    s         // collectionne
    Vep) t (ion     t         // respections
    éCi) t (ions    t         // hésitions, héritions
    éti) t (ion     s         // pétition
@@ -1536,7 +1556,7 @@ A)        wn        _^_en
 
   _soi) x (A       s         // soixante
 
-    Au) x (_       z2        // faux feux choux
+    Au) x (_                 // faux feux choux
 
    _au) x (quel              // auxquels
 

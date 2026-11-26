@@ -164,7 +164,8 @@ _−	m'enUs
 ?1 ™	m,a*k&||R#eZis#t'ad&
 ?2 ™	m,a*k&||R#eZis#t*'ad&
 _,	v'i*gul&
-_-	'ifeIN
+?1 _-	'if&~j
+?2 _-	'ife~j
 _/	b'aR#&
 _:	d,oIs#||p'o~Ntus#
 _;	p,o~Ntw||i||v'i*gul&
@@ -264,7 +265,8 @@ _8X	oIt'e~Nt&
 ?4 _8X	oj/t'e~Nt&
 ?1 _9X	nuv'e~Nt&
 ?2 _9X	nov'e~Nt&
-_1C0	s'eIN
+?1 _1C0	s'&~j
+?2 _1C0	s'e~j
 ?1 _0C	s'e~Ntus#
 ?2 _0C	s'e~NtUs#
 ?1 _1C	s'e~Ntu
@@ -666,7 +668,8 @@ elt	$abbrev
 emi	$abbrev
 ems	$abbrev
 emt	$abbrev
-enem	en'eIN
+?1 enem	en'&~j
+?2 enem	en'e~j
 eng	$abbrev
 ensp	$abbrev
 epct	$abbrev
@@ -1578,39 +1581,39 @@ lho	$u
 ?2 	nesta		$u+	$nounf
 ?2 	neste	n'estSy	$u+	$nounf	// in this
 ?2 	esse	'esy	$u+	$nounf	// that
-essa		'Es&	$u+	$nounf
-desse			$u+	$nounf
+?2	essa		'Es&	$u+	$nounf
+?2	desse			$u+	$nounf
 desta				$nounf
-nesse		n'esy	$u+	$nounf
-aquela			$u+	$nounf
+?2	nesse		n'esy	$u+	$nounf
+?2	aquela			$u+	$nounf
 aquele			$alt2	$nounf
-àquela			$u+ 	$nounf
+?2	àquela			$u+ 	$nounf
 àquele			$alt2	$nounf
-daquela 		$u+	$nounf
+?2	daquela 		$u+	$nounf
 daquele			$alt2	$nounf
-praquela 		$u+	$nounf
+?2	praquela 		$u+	$nounf
 praquele		$alt2	$nounf
 
 
 // block of possessive adjectives
-meu	$u+	$nounf  // meus
-minha	$u+	$nounf  // minhas
-teu	$u+	$nounf
-tua	$u+	$nounf
-seu	$u+	$nounf
-sua	$u+	$nounf
+?2	meu	$u+	$nounf  // meus
+?2	minha	$u+	$nounf  // minhas
+?2	teu	$u+	$nounf
+?2	tua	$u+	$nounf
+?2	seu	$u+	$nounf
+?2	sua	$u+	$nounf
 ?2	nosso	$u+ $nounf //	n'OsU
 ?2	nossa	$u+ $nounf	n'Os&
 ?2	nossos	$u+ $nounf
 ?2	nossas	$u+ $nounf
 dele	dely	$u1+
-dela	$u+
+?2	dela	$u+
 deles	$u1+
-delas	$u+
+?2	delas	$u+
 nele	nely	$u1+
-nela	$u+
+?2	nela	$u+
 neles	$u1+
-nelas	$u+
+?2	nelas	$u+
 
 
 // block of prepositions
@@ -1700,7 +1703,7 @@ que	$u+	 			// pronunciation is in pt_rules
 ?2	(exceto se)	es'Etusi/  	// unless
 ?2	(salvo se)	s'alvusi/  	// unless
 
-?2	(para que)	p,a*&ki/	// so that
+?2	(para que)	p,a*&||+ki/	// so that
 
 ?2	quando	$u+		// when
 ?2	quando	$atstart	// when?
@@ -1725,125 +1728,125 @@ que	$u+	 			// pronunciation is in pt_rules
 
 // block of auxiliary verbs
 // verbo ser (to be)
-sou	$u+
-é	E	$u+
-és	Es	$u+
-somos	$u+
-sois	$u+
-são	$u+
+?2	sou	$u+
+?2	é	E	$u+
+?2	és	Es	$u+
+?2	somos	$u+
+?2	sois	$u+
+?2	são	$u+
 
 era	E*&	$u1+	// .. imperfect
-éramos	$u+
-éreis	$u+
+?2	éramos	$u+
+?2	éreis	$u+
 eram	E*&U~	$u1+
 
-fui	$u+		// .. preterite
+?2	fui	$u+		// .. preterite
 foste	fos#tSy	$u1+	// & fostes
-foi	$u+
-fomos	$u+
+?2	foi	$u+
+?2	fomos	$u+
 
-fora	$u+		// .. pluperfect
-fôramos	$u+
-fôreis	$u+
+?2	fora	$u+		// .. pluperfect
+?2	fôramos	$u+
+?2	fôreis	$u+
 foram	fo*&U~	$u1+
 
-serei	$u+		// .. future
-será	$u+
+?2	serei	$u+		// .. future
+?2	será	$u+
 (será que) $atstart
-seremos	$u+
-sereis	$u+
-serão	$u+
+?2	seremos	$u+
+?2	sereis	$u+
+?2	serão	$u+
 
-seria	$u+	   	// .. conditional
-seríamos	$u+
-seríeis	$u+
-seriam	$u+
+?2	seria	$u+	   	// .. conditional
+?2	seríamos	$u+
+?2	seríeis	$u+
+?2	seriam	$u+
 
 // verbo estar (to be, also)
-estou	$u+
-está	$u+
-estamos	$u+
-estais	$u+
-estão	$u+
+?2	estou	$u+
+?2	está	$u+
+?2	estamos	$u+
+?2	estais	$u+
+?2	estão	$u+
 
-estava	$u+
-estávamos	$u+
-estavam	$u+
+?2	estava	$u+
+?2	estávamos	$u+
+?2	estavam	$u+
 
-estive	$u+
-esteve	$u+
+?2	estive	$u+
+?2	esteve	$u+
 
 // verbo ter (to have)
-tenho	$u+
-tens	$u+
-tem	$u+
-temos	$u+
-tendes	$u+
-têm	$u+
+?2	tenho	$u+
+?2	tens	$u+
+?2	tem	$u+
+?2	temos	$u+
+?2	tendes	$u+
+?2	têm	$u+
 
-tinha	$u+
-tínhamos	$u+
-tínheis	$u+
-tinham	$u+
+?2	tinha	$u+
+?2	tínhamos	$u+
+?2	tínheis	$u+
+?2	tinham	$u+
 
-tive	$u+
-tiveste	$u+
-teve	$u+
-tivemos	$u+
-tivestes	$u+
-tiveram	$u+
+?2	tive	$u+
+?2	tiveste	$u+
+?2	teve	$u+
+?2	tivemos	$u+
+?2	tivestes	$u+
+?2	tiveram	$u+
 
-tivera	$u+
-tivéramos	$u+
-tivéreis	$u+
+?2	tivera	$u+
+?2	tivéramos	$u+
+?2	tivéreis	$u+
 
-terei	$u+
-terás	$u+
-terá	$u+
-teremos	$u+
-tereis	$u+
-terão	$u+
+?2	terei	$u+
+?2	terás	$u+
+?2	terá	$u+
+?2	teremos	$u+
+?2	tereis	$u+
+?2	terão	$u+
 
 // verbo fazer (to do)
-faço	$u+
-faz	$u+
-fazemos	$u+
-fazem	$u+
+?2	faço	$u+
+?2	faz	$u+
+?2	fazemos	$u+
+?2	fazem	$u+
 
 // verbo poder (can)
-posso	$u+
-pode	$u+
-podemos	$u+
-podem	$u+
+?2	posso	$u+
+?2	pode	$u+
+?2	podemos	$u+
+?2	podem	$u+
 
-podia	$u+
-podíamos	$u+
-podiam	$u+
+?2	podia	$u+
+?2	podíamos	$u+
+?2	podiam	$u+
 
-pude	$u+
-pôde	$u+
-pudemos	$u+
-puderam	$u+
+?2	pude	$u+
+?2	pôde	$u+
+?2	pudemos	$u+
+?2	puderam	$u+
 
-poderei	p%ode*eI $u+
-poderá	p%ode*a $u+
-poderemos	p%ode*'emUs $u+
-poderão	p%ode*&U~ $u+
+?2	poderei	p%ode*eI $u+
+?2	poderá	p%ode*a $u+
+?2	poderemos	p%ode*'emUs $u+
+?2	poderão	p%ode*&U~ $u+
 
-possa		$u+
-possas		$u+
-possamos	$u+
-possais		$u+
-possam		$u+
+?2	possa		$u+
+?2	possas		$u+
+?2	possamos	$u+
+?2	possais		$u+
+?2	possam		$u+
 
 // verbo ir (to go, used to make future tense)
-vou	$u+
-vai	$u+
-vamos	$u+
-vão	$u+
+?2	vou	$u+
+?2	vai	$u+
+?2	vamos	$u+
+?2	vão	$u+
 
 // verbo haver (there are)
-há	$u+
+?2	há	$u+
 
 
 // block of letter names
@@ -1853,6 +1856,14 @@ _o	O
 a	a $atend $sentence	// assume (open) letter-a at end of sentence
 e	e $atend $sentence	// assume (mid-close) letter-e at end of sentence
 o	o $atend $sentence	// assume (mid-close) letter-o at end of sentence
+
+// A lone capital C, D, L or M is a letter (Plano C, bloco D, vitamina D),
+// not a Roman numeral, even before a full stop. I, V and X are left to the
+// numeral rules: Pedro I, Henrique V, capítulo X.
+C	$abbrev
+D	$abbrev
+L	$abbrev
+M	$abbrev
 
 
 // block of adverbs
@@ -2391,7 +2402,8 @@ jogo		$alt $verb
 jogos		$alt
 joguete		$alt2
 joinha		Z,O'in^&
-jovens		Z'OveINs
+?1 jovens	Z'Ov&~js
+?2 jovens	Z'Ove~js
 judeia		$alt
 junior		$1
 juniores	$alt2
@@ -2469,8 +2481,10 @@ namoro		$alt2 $noun
 naquela		$nounf
 naquele		$alt2 $nounf
 nervo		$alt2
-(nhe nhem)	n^,e||n^'eIN
-(nhe nhe nhem)	n^,e||n^e||n^'eIN
+?1 (nhe nhem)	n^,e||n^'&~j
+?2 (nhe nhem)	n^,e||n^'e~j
+?1 (nhe nhe nhem)	n^,e||n^e||n^'&~j
+?2 (nhe nhe nhem)	n^,e||n^e||n^'e~j
 niceia		$alt
 ninfeta		$alt2
 nitreto		$alt2
@@ -2670,9 +2684,11 @@ sogra		$alt
 soldo		s'ol#dU
 soldo		$alt $verb
 soldo		$alt $verb
-solta		s'oUt&
+?2 solta	s'oUt&	// Brazilian l-vocalisation; Portugal keeps [ɫ]
+?1 solta	s'olt&
 solta		$alt $verb
-solto		s'oUtU
+?2 solto	s'oUtU
+?1 solto	s'oltU
 solto		$alt $verb
 somente		s,Om'e~Nt#y
 sozinha		s,Oz'in^&

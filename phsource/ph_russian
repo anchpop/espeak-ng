@@ -18,6 +18,7 @@ endphoneme
 
 phoneme p
   import_phoneme consonants/p-
+  voicingswitch b
 endphoneme
 
 
@@ -32,12 +33,44 @@ endphoneme
 
 phoneme k
   import_phoneme consonants/k-
+  voicingswitch g
+endphoneme
+
+
+phoneme ;  // softness of the preceding consonant
+  // The base ; less one thing: it deletes itself before a non-vowel, which
+  // hardened every consonant softened by ь before a consonant or a pause
+  // (день, только, кровь). Its linking use after an i vowel stays unwritten
+  // (ru-LV ?2 spells final е as ;e: такие).
+  liquid pzd
+  lengthmod 0
+
+  IF prevPh(#i) THEN
+    ipa NULL
+  ENDIF
+
+  NextVowelStarts
+    VowelStart(j2/j2@)
+    VowelStart(j2/j2a)
+    VowelStart(j2/j2e)
+    VowelStart(j2/j2i)
+    VowelStart(j2/j2o)
+    VowelStart(j2/j2u)
+  EndSwitch
+
+  IF prevPh(#i) THEN
+    VowelEnding(j2/xj2, -40)
+  ENDIF
+
+  IF prevPh(isPause) THEN
+    FMT(j2/_j2)
+  ENDIF
 endphoneme
 
 
 phoneme l
  liquid rfx
- ipa ɭ
+ ipa ɫ
  lengthmod 7
  length 40
  FMT(l^/l_rfx)
@@ -46,7 +79,7 @@ endphoneme
 
 phoneme l^
  liquid rfx pzd
- ipa ɭ
+ ipa ɫʲ
 length 80
  FMT(l^/l_rfx)
 endphoneme
@@ -54,6 +87,7 @@ endphoneme
 
 phoneme s
   vls alv frc sib
+  voicingswitch z
   lengthmod 3
   Vowelin  f1=0  f2=1700 -300 300  f3=-100 80
   Vowelout f1=0  f2=1700 -300 250  f3=-100 80  rms=20
@@ -63,6 +97,7 @@ endphoneme
 
 phoneme s;
   import_phoneme en/s
+  voicingswitch z;
 endphoneme
 
 
@@ -151,21 +186,25 @@ endphoneme
 
 phoneme t
   import_phoneme pl/t
+  voicingswitch d
 endphoneme
 
 
 phoneme t;
   import_phoneme pl/t;
+  voicingswitch d;
 endphoneme
 
 
 phoneme d
   import_phoneme pl/d
+  voicingswitch t
 endphoneme
 
 
 phoneme d;
   import_phoneme pl/d;
+  voicingswitch t;
 endphoneme
 
 
@@ -189,6 +228,7 @@ endphoneme
 
 
 phoneme I^ // "silent i", palatilizes the preceding consonant
+  ipa ɪ // Do not leak the mnemonic variant marker ^ into IPA.
   vwl starttype #i endtype #i
   unstressed nsy
   length 70
@@ -232,6 +272,7 @@ endphoneme
 
 phoneme y
   vwl starttype #i endtype #i
+  ipa ɨ
   length 100
   FMT(vwl_ru/i#)
 endphoneme
@@ -376,6 +417,7 @@ endphoneme
 
 phoneme u"
   vwl starttype #u endtype #u
+  ipa ʉ
   length 150
   FMT(vwl_ru/u#u)
 endphoneme

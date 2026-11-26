@@ -9,8 +9,8 @@
 .L01 l r y
 .L02 b d g n m         // change [s] to [z] before these
 .L03 f h j r s y z       // allow [B] [D] [Q] before these consonants
-.L04 b v fl fr p      // labials, nasals are [m]
-.L05 g k          // velars, nasals are [N]
+.L04 b v f p      // labials, nasals are [m]
+.L05 g k j ca co cu cl cr qu      // velars by sound, not by letter: nasals are [N]
 .L06 j w l r b d g n m p t k c
 
 .group a
@@ -24,6 +24,7 @@
 
 .group b
         b          b
+        bb         b         // Bobby
      _) b ($unpr   b         // phoneme definition may change it to [B]
      _) b (L01A    b         // Only bl, br are allowed at start of word
      _) b (A       b
@@ -50,6 +51,7 @@
 
 .group d
         d          d
+        dd         d         // Eddie
      _) d ($unpr   d         // phoneme definition may change it to [D]
      _) d (rA      d
      _) d (A       d
@@ -78,6 +80,7 @@
 
 .group f
         f          f
+        ff         f         // Jeff
      _) f (L01A    f         // allow fl fr  at start of word
 
 
@@ -124,10 +127,10 @@
 
 .group l
         l          l
-        ll (_      l^
+        ll (_      l         // Bill, Bell: only foreign words end in ll
      _) ll (A      l^        // allowe _ll
 ?2   _) ll (A      J^
-?2      ll         j:
+?2      ll         J^        // yeísmo: same [ʝ] as intervocalic y; espeak had j:
 ?2  n_) ll (A      dZ
         ll         l^
 
@@ -135,6 +138,7 @@
 
 .group m
         m          m
+        mm         m         // Emma
        // @) m (_       =m
      _) mn (em     n
      _) mb (A      mb
@@ -142,8 +146,10 @@
 
 .group n
         n          n
+        nn (_      n         // Ann: only foreign words end in nn
         n (L04     m
         n (_L04    m
+        n (_m      m         // son muchas
         n (L05     N
         n (_L05    N
         n (j       N
@@ -163,6 +169,7 @@
 
 .group p
         p          p
+        pp         p         // Poppins
      _) p (L01A    p         // allow  pl pr  at start of word
         p (t       p:
      _) ph (A      f
@@ -200,7 +207,7 @@
         s          s
      &) s (_S1     s
      _) s (K@      s
-        ss         s:
+        ss         s         // double letters are foreign spellings of a single consonant
      _) sh (A      S
      _) sh (L01A   S
         sh (K      S
@@ -208,6 +215,7 @@
 
 .group t
         t          t
+        tt         t         // Betty
      _) t (L01A    t         // all tr at start of word
      _) th (@      t
         th (K      t

@@ -584,6 +584,29 @@ phoneme O~
 endphoneme
 
 
+// The nasal vowel of an adjective that denasalises in liaison: bon [bɔ̃],
+// bon ami [bɔ.na.mi]; prochain, plein, certain, ancien the same with [ɛ].
+// (mon, un, en, rien and bien keep the nasal vowel: they use O~, W~, E~.)
+phoneme O~2
+  vwl  starttype #o  endtype #o
+  length 190
+  IF nextPh(n2) AND next2Ph(isVowel) THEN
+    ChangePhoneme(O)
+  ENDIF
+  FMT(vnasal/o_n5)
+endphoneme
+
+
+phoneme E~2
+  vwl  starttype #e  endtype #e
+  length 190
+  IF nextPh(n2) AND next2Ph(isVowel) THEN
+    ChangePhoneme(E)
+  ENDIF
+  FMT(vnasal/W_n)
+endphoneme
+
+
 phoneme W~
   vwl  starttype #@  endtype #@
   length 190
@@ -935,6 +958,12 @@ phoneme z
   ENDIF
 
   FMT(voc/z) addWav(ufric/s_, 45)
+endphoneme
+
+
+phoneme z0      // the plural -s of a content word: always silent, but still a
+  vcd alv frc sib  // consonant, so the stem's own liaison stays silent (petits enfants)
+  ChangePhoneme(NULL)
 endphoneme
 
 
