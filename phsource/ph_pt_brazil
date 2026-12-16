@@ -96,11 +96,6 @@ endphoneme
 phoneme U
   vwl starttype #u endtype #u
   length 140
-  IF thisPh(isWordEnd) AND thisPh(isUnstressed) THEN
-    IF NOT prevPh(w) AND nextPh(isVowel) THEN
-      ChangePhoneme(w)
-    ENDIF
-  ENDIF
   FMT(vowel/uu_bck)
 endphoneme
 
@@ -340,36 +335,34 @@ procedure Nw
   ipa w
 endprocedure
 
-phoneme N            // polimorphic nasal consonant used in syllable onset
+phoneme N            // nasal coda: the nasality is on the vowel
   vcd nas
 
-  IF NOT thisPh(isWordEnd) AND nextPh(isVowel) THEN
-    ChangePhoneme(n)
-  ENDIF
-
-  IF thisPh(isWordEnd) AND nextPh(isVowel) THEN
-    IF prevPh(o~) OR prevPh(u~) THEN
-      CALL Nw
-    ELSE
+  // Inside a word a stop gets its homorganic nasal (campo, canto, banco)
+  // and a vowel makes it an onset. Otherwise, and always at the end of a
+  // word, the vowel alone is nasal (bom, um, com, cansa), so a word is
+  // written the same whatever follows it.
+  IF NOT thisPh(isWordEnd) THEN
+    IF nextPh(isVowel) THEN
+      ChangePhoneme(n)
+    ELIF nextPh(k) OR nextPh(g) THEN
       CALL NN
-    ENDIF
-    RETURN
-  ENDIF
-
-  IF nextPh(isPause) THEN
-    IF prevPh(#i) THEN
-      CALL NN
-    ELSE
+      RETURN
+    ELIF nextPh(p) OR nextPh(b) THEN
       CALL Nm
+      RETURN
+    ELIF nextPh(t) OR nextPh(d) THEN
+      CALL Nn
+      RETURN
+    ELIF nextPh(t#) OR nextPh(d#) THEN
+      CALL Nn
+      RETURN
+    ELIF nextPh(tS) OR nextPh(dZ) THEN
+      CALL Nn
+      RETURN
     ENDIF
-    RETURN
-  ELIF nextPh(k) OR nextPh(g) THEN
-    CALL NN
-  ELIF nextPh(p) OR nextPh(b) THEN
-    CALL Nm
-  ELSE
-    CALL Nn
   ENDIF
+  ChangePhoneme(NULL)
 endphoneme
 
 

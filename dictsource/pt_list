@@ -1687,13 +1687,12 @@ se	$atstart $verbf		// if
 
 que	$u+	 			// pronunciation is in pt_rules
 ?1	porque		p'or#ky		// because
-?2	porque		pUr#k'y		// because
+?2	porque		pUr#k'e		// because
 ?2 	(por que) 	por#||k'e	// why
 ?2 	(por que é) 	por#||k,y||'E	// why
 ?2	pois	$u+			// because
 ?2	como	$u+			// as
 ?2	como	$atstart		// how?
-?2	(como é)	k,omw||'E	// how?
 
 ?2	embora		// although
 ?2	apesar		// despite

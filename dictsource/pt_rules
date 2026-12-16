@@ -93,7 +93,6 @@ ÿ	ÿ	// y + U+0308 = U+00FF
 ?1      a (lK      ,A        // Algarve, Almerinda, etc...
 ?2      al (_      aU
 ?2      al (B      aU
-?2      al (_A     aw
 ?2      al (_hA    aw
         a (lh+     a
         a (ll+     a
@@ -138,7 +137,7 @@ ÿ	ÿ	// y + U+0308 = U+00FF
         ao (_      aU
         au         aU
         au (s      aU
-        au (_A     aw
+?!2     au (_A     aw
         au (_hA    aw
         au (CK     aU
 
@@ -298,16 +297,12 @@ ÿ	ÿ	// y + U+0308 = U+00FF
         e          e
         e (_       =y
         e (s_      =y
-?2      e (_AN     =i/       // ?? elide to [j] if next word starts with a vowel
-?2  &l) e (_AN     =i        //    but not after l or r
-?2  &r) e (_AN     =i
 ?1      e (_iN     =i/       // drop final [i] is next word starts with another i
 
 ?1      e (e       i         // eg: candeeiro
 
 ?2      el (_      EU
 ?2      el (B      EU
-?2      el (_A     Ew
 ?2      el (_hA    Ew
 
         e (lh+     e
@@ -428,7 +423,7 @@ ÿ	ÿ	// y + U+0308 = U+00FF
 
         eu         eU
         eu (s      eU
-        eu (_A     ew
+?!2     eu (_A     ew
         eu (_hA    ew
 
 ?4      eu         ew/
@@ -844,7 +839,6 @@ _redar) gu (A      gw
 
 ?2      il (_      iU
 ?2      il (B      iU
-?2      il (_A     iw
 ?2      il (_hA    iw
 
         i (lh+     i
@@ -873,7 +867,7 @@ _redar) gu (A      gw
 
         iu (_      iU
         iu (s_     iU
-        iu (_A     iw
+?!2     iu (_A     iw
         iu (_hA    iw
 
 ?4      iu (_      iw/
@@ -1031,7 +1025,7 @@ _redar) gu (A      gw
 
         ou         oU
         ou (s      oU
-        ou (_A     ow
+?!2     ou (_A     ow
         ou (_hA    ow
 
 ?4      ou         ow/
@@ -1659,7 +1653,6 @@ _lagarti) x (A     S
 
 ?2      yl (_      iU
 ?2      yl (B      iU
-?2      yl (_A     iw
 ?2      yl (_hA    iw
 
         ym (_      i~N
