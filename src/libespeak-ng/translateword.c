@@ -372,8 +372,9 @@ static int Sounds(const char *p, char sounds[][16])
 	return n;
 }
 
-// Does the encoded phrase say these phoneme mnemonics somewhere?
-static bool Says(const char *phrase, const char *mnemonics)
+// Does the encoded string say these phoneme mnemonics: all it says if
+// `whole`, otherwise somewhere in it?
+static bool Says(const char *phrase, const char *mnemonics, bool whole)
 {
 	static char a[N_WORD_PHONEMES][16], b[N_WORD_PHONEMES][16];
 	char encoded[N_WORD_PHONEMES];
@@ -384,17 +385,45 @@ static bool Says(const char *phrase, const char *mnemonics)
 		while (j < nb && strcmp(a[i + j], b[j]) == 0)
 			j++;
 		if (j == nb)
-			return true;
+			return !whole || na == nb;
 	}
 	return false;
 }
 
-// After a word's dictionary lookup: a dictionary phrase that says every
-// supplied word it takes in their way is kept, with its own stress ("wind
-// up" stresses its particle, "in a row" says row). Otherwise a supplied word
-// is pronounced alone, as if its entry said so, keeping only what the entry
-// says about the next word ($verbf, $pastf). A phrase that disagrees with a
-// later word leaves that word unused.
+bool PhraseSaysSuppliedWords(const WORD_TAB *wtab, int words, const char *phonemes)
+{
+	if (n_supplied_words == 0)
+		return true;
+	// Where the phrase spells its word breaks, each word has a part of its own.
+	char parts[N_WORD_PHONEMES];
+	char *part = parts;
+	int breaks = 0;
+	strncpy0(parts, phonemes, sizeof(parts));
+	for (const char *p = parts; *p; p++)
+		breaks += (unsigned char)*p == phonEND_WORD || (unsigned char)*p == phonSOURCE_BREAK;
+	bool split = breaks == words - 1;
+	for (int k = 0; k < words; k++) {
+		char *next = NULL;
+		if (split) {
+			for (next = part; *next && (unsigned char)*next != phonEND_WORD && (unsigned char)*next != phonSOURCE_BREAK; next++)
+				;
+			if (*next)
+				*next++ = 0;
+		}
+		const WORD_PRONUNCIATION *word = SuppliedWord(&wtab[k]);
+		if (word != NULL && !Says(part, word->phonemes, split))
+			return false;
+		if (split)
+			part = next;
+	}
+	return true;
+}
+
+// After a word's dictionary lookup, which only takes a phrase that says every
+// supplied word in it their way: such a phrase is kept, with its own stress
+// ("wind up" stresses its particle, "in a row" says row). Otherwise a supplied
+// word is pronounced as if its entry said so, keeping only what the entry
+// says about the next word ($verbf, $pastf).
 static bool Supply(WORD_TAB *wtab, int wtab_remaining, char *phonemes, unsigned int *dictionary_flags, bool found)
 {
 	if (n_supplied_words == 0)
@@ -402,21 +431,13 @@ static bool Supply(WORD_TAB *wtab, int wtab_remaining, char *phonemes, unsigned 
 	int words = 1;
 	if (found && (dictionary_flags[0] & FLAG_SKIPWORDS))
 		words = (dictionary_skipwords < wtab_remaining) ? dictionary_skipwords + 1 : wtab_remaining;
-	if (words > 1) {
-		bool says = true;
+	if (words > 1 && PhraseSaysSuppliedWords(wtab, words, phonemes)) {
 		for (int k = 0; k < words; k++) {
 			WORD_PRONUNCIATION *word = SuppliedWord(&wtab[k]);
-			if (word != NULL && !Says(phonemes, word->phonemes))
-				says = false;
+			if (word != NULL)
+				word->used = 1;
 		}
-		if (says) {
-			for (int k = 0; k < words; k++) {
-				WORD_PRONUNCIATION *word = SuppliedWord(&wtab[k]);
-				if (word != NULL)
-					word->used = 1;
-			}
-			return found;
-		}
+		return found;
 	}
 	WORD_PRONUNCIATION *word = SuppliedWord(wtab);
 	if (word == NULL)

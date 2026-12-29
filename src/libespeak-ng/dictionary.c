@@ -2676,6 +2676,12 @@ static const char *LookupDict2(Translator *tr, const char *word, const char *wor
 				if (strncmp(word2, p, n_chars) != 0)
 					condition_failed = true;
 
+				// or if the caller says one of them another way ("should have lunch").
+				// Replacement text ($text) has no phonemes to compare.
+				if (!condition_failed && wtab != NULL && wtab_remaining > skipwords
+				    && !PhraseSaysSuppliedWords(wtab, skipwords + 1, (dictionary_flags & FLAG_TEXTMODE) ? "" : phonetic))
+					condition_failed = true;
+
 				if (condition_failed) {
 					p = next;
 					break;

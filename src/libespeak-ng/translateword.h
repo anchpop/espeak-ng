@@ -38,10 +38,10 @@ int TranslateWord3(Translator *tr, char *word_start, WORD_TAB *wtab, int wtab_re
 // stress marks included), as if its *_list entry said so: what the entry
 // says about the next word ($verbf) still applies. A dictionary phrase that
 // takes in the word and already says it this way is kept, with the phrase's
-// stress. Everything around it (the other words, stress across the clause,
-// the phoneme list rules) is computed as usual. TranslateWord3 sets `used`
-// when the word is pronounced this way; a range that is not one word, or a
-// word inside a phrase that says it differently, stays unused.
+// stress; one that says it differently is not used. Everything around it (the
+// other words, stress across the clause, the phoneme list rules) is computed
+// as usual. TranslateWord3 sets `used` when the word is pronounced this way; a
+// range that is not one word stays unused.
 typedef struct {
 	int start;
 	int end;
@@ -52,6 +52,10 @@ typedef struct {
 // The pronunciations for the next synthesis, owned by the caller until it
 // sets them again (count 0 to clear).
 void SetWordPronunciations(WORD_PRONUNCIATION *words, int count);
+
+// Does a dictionary phrase over the first `words` entries of wtab, encoded as
+// `phonemes`, say every supplied word among them the way it was supplied?
+bool PhraseSaysSuppliedWords(const WORD_TAB *wtab, int words, const char *phonemes);
 
 // Which letters of its word each part of the last TranslateWord3 result was
 // spoken from: the spelled-out letters, each prefix, each letter group the
